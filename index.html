@@ -1,0 +1,1042 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Chemistry Unit 3 study site: energy, heating and cooling curves, energy bar graphs and Q = mcŒîT, with flashcards, practice tests and a mock exam.">
+<title>Unit 3 Energy Prep</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Gochi+Hand&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: sticky tab bar over a single 860px reading column; same marker-blue + red-pen system as the Unit 2 page, with a heat-orange accent for energy flow */
+:root{
+  --paper:#F4F6F9; --card:#FFFFFF; --ink:#141C2E; --muted:#596379; --line:#D8DEE8; --tint:#E8EDFB;
+  --marker:#1C3BD4; --redpen:#D3263A; --heat:#C25A0B; --good:#1C8048; --goodbg:#E3F4EA; --bad:#B4232F; --badbg:#FBE6E8; --warn:#9A6408; --warnbg:#FBF1DC;
+  --bar:#8C99B3;
+  --f-display:"Bricolage Grotesque", "Avenir Next", system-ui, sans-serif;
+  --f-body:"Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --f-mono:"JetBrains Mono", ui-monospace, Menlo, monospace;
+  --f-hand:"Gochi Hand", "Comic Sans MS", cursive;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#0E131E; --card:#161D2B; --ink:#E5E9F1; --muted:#9BA5B9; --line:#2A3448; --tint:#1A2442;
+  --marker:#8AA1FF; --redpen:#FF7185; --heat:#FF9A4D; --good:#5FD093; --goodbg:#11291D; --bad:#FF7F8A; --badbg:#2E1418; --warn:#E8B55A; --warnbg:#2B2112;
+  --bar:#6C7894; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --paper:#0E131E; --card:#161D2B; --ink:#E5E9F1; --muted:#9BA5B9; --line:#2A3448; --tint:#1A2442;
+  --marker:#8AA1FF; --redpen:#FF7185; --heat:#FF9A4D; --good:#5FD093; --goodbg:#11291D; --bad:#FF7F8A; --badbg:#2E1418; --warn:#E8B55A; --warnbg:#2B2112;
+  --bar:#6C7894; color-scheme:dark }
+
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.6;margin:0}
+.wrap{max-width:860px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:24px 80px}
+h1,h2,h3{font-family:var(--f-display);line-height:1.15;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,6vw,46px);font-weight:800;letter-spacing:-.02em}
+h2{font-size:28px;font-weight:800;letter-spacing:-.01em}
+h3{font-size:20px;font-weight:600}
+p{margin:0}
+.mono,code{font-family:var(--f-mono);font-size:.9em}
+.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.hand{font-family:var(--f-hand);color:var(--redpen);font-size:1.25em;line-height:1.2}
+.muted{color:var(--muted)}
+a{color:var(--marker)}
+:focus-visible{outline:3px solid var(--marker);outline-offset:2px;border-radius:4px}
+
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--paper);border-bottom:1px solid var(--line)}
+.bar-in{max-width:860px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.bar-in::-webkit-scrollbar{display:none}
+.tab{flex:none;border:0;background:none;color:var(--muted);font:700 15px var(--f-body);padding:14px 12px 12px;border-bottom:3px solid transparent;cursor:pointer;white-space:nowrap}
+.tab .n{font-family:var(--f-mono);font-weight:400;font-size:12px;margin-right:6px;opacity:.8}
+.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--marker)}
+.tab:hover{color:var(--ink)}
+
+.stack{display:flex;flex-direction:column;gap:20px}
+.panel{display:flex;flex-direction:column;gap:28px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}
+.lede{font-size:19px;max-width:62ch}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.grid2>*{min-width:0}
+
+.btn{font:700 15px var(--f-body);border-radius:8px;padding:10px 16px;cursor:pointer;border:2px solid var(--marker);background:var(--marker);color:var(--card)}
+.btn.ghost{background:transparent;color:var(--marker)}
+
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;border-left:3px solid var(--line);margin-left:10px}
+.steps li{position:relative;padding:0 0 22px 26px}
+.steps li::before{content:attr(data-n);position:absolute;left:-15px;top:0;width:27px;height:27px;border-radius:50%;background:var(--card);border:3px solid var(--marker);color:var(--marker);font:700 13px var(--f-mono);display:grid;place-items:center}
+.steps li.red::before{border-color:var(--redpen);color:var(--redpen)}
+.steps .time{font-family:var(--f-mono);font-size:13px;color:var(--muted)}
+.steps h3{margin-bottom:4px}
+
+.topics{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px}
+.topic{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:8px}
+.topic input{margin-top:6px;width:18px;height:18px;accent-color:var(--marker);flex:none}
+.topic b{display:block}
+.topic span{font-size:15px;color:var(--muted)}
+
+.toc{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:700 14px var(--f-body);text-decoration:none;color:var(--marker);background:var(--tint);padding:6px 12px;border-radius:999px}
+.sec{display:flex;flex-direction:column;gap:14px;scroll-margin-top:70px;padding-top:12px;border-top:2px solid var(--line)}
+.sec>h2 .num{font-family:var(--f-mono);font-size:15px;color:var(--redpen);font-weight:600;display:block;margin-bottom:4px;letter-spacing:.04em}
+.sec ul,.sec ol{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px}
+.must{background:var(--tint);border-radius:8px;padding:14px 16px}
+.must>b:first-child{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--marker);margin-bottom:6px}
+.trap{border:2px dashed var(--redpen);border-radius:8px;padding:12px 16px}
+.trap b:first-child{color:var(--redpen)}
+.eq{font-family:var(--f-mono);font-size:17px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 16px;overflow-x:auto;white-space:nowrap}
+.eq .hi{color:var(--marker);font-weight:600}
+.eq.wrap-ok{white-space:normal}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--paper)}
+tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:right;font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.fig{display:flex;flex-wrap:wrap;gap:16px;justify-content:flex-start}
+.fig figure{margin:0;display:flex;flex-direction:column;gap:6px;align-items:center;min-width:0}
+.fig figcaption{font-size:14px;color:var(--muted);text-align:center;max-width:300px}
+svg{max-width:100%;height:auto}
+details.work{background:var(--card);border:1px solid var(--line);border-radius:8px}
+details.work summary{cursor:pointer;padding:12px 16px;font-weight:700}
+details.work>div{padding:0 16px 14px;display:flex;flex-direction:column;gap:8px}
+.ans{font-family:var(--f-mono);font-weight:600;color:var(--good)}
+
+.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.q .qh{display:flex;gap:10px;align-items:baseline;justify-content:space-between;flex-wrap:wrap}
+.q .qn{font-family:var(--f-mono);font-weight:600;color:var(--marker)}
+.q .tag{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.q .stem{font-weight:700}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opts.pics{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:8px;cursor:pointer;min-width:0}
+.opt input{margin-top:5px;accent-color:var(--marker);flex:none}
+.opt:has(input:checked){border-color:var(--marker);background:var(--tint)}
+.opt.right{border-color:var(--good);background:var(--goodbg)}
+.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.numin{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.numin input{font:600 17px var(--f-mono);width:150px;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--paper);color:var(--ink)}
+.builder{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.builder label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700;color:var(--muted)}
+.builder select,.builder input{font:600 16px var(--f-mono);padding:7px 8px;border-radius:8px;border:1px solid var(--line);background:var(--paper);color:var(--ink)}
+textarea{width:100%;min-height:90px;font:16px var(--f-body);padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--paper);color:var(--ink);resize:vertical}
+.fb{border-radius:8px;padding:10px 14px;font-size:15px}
+.fb.ok{background:var(--goodbg);border-left:4px solid var(--good)}
+.fb.no{background:var(--badbg);border-left:4px solid var(--bad)}
+.fb.info{background:var(--tint);border-left:4px solid var(--marker)}
+.fb b{display:block}
+.points{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.points label{display:flex;gap:8px;align-items:flex-start;font-size:15px}
+.points input{margin-top:4px;accent-color:var(--good)}
+.part-h{display:flex;flex-direction:column;gap:6px;padding-top:8px}
+.score{display:flex;flex-wrap:wrap;gap:12px}
+.score .s{flex:1 1 150px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.score .s .v{font:800 34px var(--f-display);font-variant-numeric:tabular-nums}
+.score .s .l{font-size:13px;color:var(--muted)}
+.bars{display:flex;flex-direction:column;gap:8px}
+.brow{display:grid;grid-template-columns:minmax(120px,200px) 1fr 52px;gap:10px;align-items:center;font-size:14px}
+.brow .track{height:10px;background:var(--line);border-radius:5px;overflow:hidden}
+.brow .fill{height:100%;border-radius:5px}
+.brow .pct{font-family:var(--f-mono);text-align:right}
+.timer{font:600 15px var(--f-mono);color:var(--muted)}
+
+.fc-wrap{display:flex;flex-direction:column;gap:14px}
+.fc{min-height:240px;perspective:1200px;cursor:pointer;border:0;background:none;padding:0;text-align:inherit;color:inherit;font:inherit}
+.fc-in{position:relative;width:100%;min-height:240px;transition:transform .45s;transform-style:preserve-3d}
+.fc.flip .fc-in{transform:rotateY(180deg)}
+.fc-face{position:absolute;inset:0;backface-visibility:hidden;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.fc-face.back{transform:rotateY(180deg);border-color:var(--marker)}
+.fc-face .big{font:700 22px var(--f-display);text-wrap:balance}
+@media (prefers-reduced-motion: reduce){.fc-in{transition:none}}
+@media (max-width:520px){body{font-size:16px}.brow{grid-template-columns:1fr 52px}.brow .track{grid-column:1/-1;grid-row:2}}
+</style>
+
+<nav class="bar" aria-label="Sections">
+  <div class="bar-in" role="tablist">
+    <button class="tab" role="tab" data-tab="plan"><span class="n">0</span>Study plan</button>
+    <button class="tab" role="tab" data-tab="pre"><span class="n">1</span>Pre-test</button>
+    <button class="tab" role="tab" data-tab="guide"><span class="n">2</span>Study guide</button>
+    <button class="tab" role="tab" data-tab="cards"><span class="n">3</span>Flashcards</button>
+    <button class="tab" role="tab" data-tab="post"><span class="n">4</span>Post-test</button>
+    <button class="tab" role="tab" data-tab="exam"><span class="n">5</span>Mock exam</button>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- ================= PLAN ================= -->
+<section class="panel" data-panel="plan">
+  <div class="stack">
+    <span class="eyebrow">Chemistry (CP) ¬∑ Unit 3 ¬∑ Energy and states of matter</span>
+    <h1>Everything for the Unit 3 test</h1>
+    <p class="lede">Built from your Unit 3 Review, the energy reading, the energy bar graph notes, the Icy-Hot lab data, the heating and cooling curve practice, the specific heat notes, and Worksheets 3 and 4. Follow the steps in order.</p>
+  </div>
+
+  <ol class="steps">
+    <li data-n="1"><h3>Take the pre-test</h3><p class="time">about 10 min</p><p>12 multiple-choice questions before you study. Your score is saved here and shows which topics need the most time.</p></li>
+    <li data-n="2"><h3>Work through the study guide</h3><p class="time">75‚Äì100 min</p><p>Nine sections. Try every worked problem on paper before opening the solution. The calculations (sections 6‚Äì8) are worth the most time.</p></li>
+    <li data-n="3"><h3>Drill the flashcards</h3><p class="time">15 min</p><p>Especially the four water constants and which equation goes with a slope or a flat section.</p></li>
+    <li data-n="4"><h3>Take the post-test</h3><p class="time">10 min</p><p>Same topics, new questions, with your before and after scores side by side.</p></li>
+    <li data-n="5" class="red"><h3>Take the mock exam like the real thing</h3><p class="time">50‚Äì60 min</p><p>Four parts: multiple choice, worksheet problems (including energy bar graphs you build), Icy-Hot lab questions, and written answers. Calculator and scratch paper only.</p></li>
+    <li data-n="6"><h3>Fix your misses, then sleep</h3><p class="time">15 min tonight, 10 min tomorrow</p><p>Reread the guide section for every miss. Tomorrow morning, read only the <a href="#s-cram" data-jump="s-cram">cram card</a>.</p></li>
+  </ol>
+
+  <div class="stack">
+    <h2>What you need to know</h2>
+    <p class="muted">Tick each one when you can do it without looking. Your ticks are saved in this browser.</p>
+    <div class="topics" id="topicList"></div>
+  </div>
+
+  <div class="fb info"><b>A note on your materials</b>The review sheet says to also study Worksheets 1 and 2 and the quiz, which weren't in the PDF. From the review sheet, those cover energy bar graphs, and the guide teaches them from your lecture notes. The two answer-key videos are only links, so their answers are worked out here from the curves themselves.</div>
+</section>
+
+<!-- ================= PRE-TEST ================= -->
+<section class="panel" data-panel="pre" hidden>
+  <div class="stack">
+    <span class="eyebrow">Step 1 ¬∑ Before studying</span>
+    <h1>Pre-test</h1>
+    <p class="lede">Answer all 12 without notes, then submit. Use a calculator for the math ones.</p>
+  </div>
+  <div class="stack" id="preQ"></div>
+  <div class="row"><button class="btn" id="preSubmit">Submit pre-test</button><button class="btn ghost" id="preReset">Start over</button></div>
+  <div class="stack" id="preResult"></div>
+</section>
+
+<!-- ================= GUIDE ================= -->
+<section class="panel" data-panel="guide" hidden>
+  <div class="stack">
+    <span class="eyebrow">Step 2 ¬∑ Learn it</span>
+    <h1>Study guide</h1>
+    <p class="lede">Everything from the review sheet, notes, worksheets and lab, explained and worked out. Every review and worksheet question is answered here.</p>
+    <nav class="toc" aria-label="Guide sections">
+      <a class="chip" href="#s-energy" data-jump="s-energy">1 Energy storage &amp; transfer</a>
+      <a class="chip" href="#s-kmt" data-jump="s-kmt">2 Kinetic theory</a>
+      <a class="chip" href="#s-bars" data-jump="s-bars">3 Energy bar graphs</a>
+      <a class="chip" href="#s-curves" data-jump="s-curves">4 Heating &amp; cooling curves</a>
+      <a class="chip" href="#s-draw" data-jump="s-draw">5 Drawing temp-time graphs</a>
+      <a class="chip" href="#s-heat" data-jump="s-heat">6 Q = mcŒîT</a>
+      <a class="chip" href="#s-phase" data-jump="s-phase">7 Q = mH<sub>f</sub> and mH<sub>v</sub></a>
+      <a class="chip" href="#s-multi" data-jump="s-multi">8 Multi-step problems</a>
+      <a class="chip" href="#s-lab" data-jump="s-lab">9 Icy-Hot lab</a>
+      <a class="chip" href="#s-cram" data-jump="s-cram">Cram card</a>
+    </nav>
+  </div>
+
+  <!-- 1 -->
+  <div class="sec" id="s-energy">
+    <h2><span class="num">SECTION 1</span>How energy is stored and transferred</h2>
+    <p><b>Three principles</b> from the energy reading:</p>
+    <ol>
+      <li>Energy is a substance-like quantity that can be <b>stored</b> in a system.</li>
+      <li>Energy can <b>flow</b> (be transferred) from one system to another and cause changes.</li>
+      <li>Energy keeps its identity after being transferred.</li>
+    </ol>
+    <div class="tw"><table>
+      <thead><tr><th>Account</th><th>What it is</th><th>Changes when‚Ä¶</th></tr></thead>
+      <tbody>
+        <tr><td><b>E<sub>th</sub></b><br><span class="muted">thermal</span></td><td>Energy stored by <b>moving particles</b>. Depends on their mass and speed.</td><td>The temperature changes</td></tr>
+        <tr><td><b>E<sub>ph</sub></b><br><span class="muted">phase</span></td><td>Energy stored by the <b>arrangement</b> of particles that attract each other. Solid &lt; liquid &lt; gas.</td><td>The phase changes (melt, freeze, boil, condense)</td></tr>
+        <tr><td><b>E<sub>ch</sub></b><br><span class="muted">chemical</span></td><td>Energy from attractions of atoms <b>within</b> molecules (chemical bonds).</td><td>New substances form. Ignore it in this unit.</td></tr>
+      </tbody>
+    </table></div>
+    <div class="must"><b>Attractions LOWER the energy</b>When particles attract and get closer, the system's E<sub>ph</sub> goes down. So you must <b>add energy to pull particles apart</b> (melting, boiling), and energy is <b>released when they come together</b> (freezing, condensing).</div>
+    <p><b>Three ways energy is transferred:</b> <b>heating (Q)</b>, <b>working (W)</b>, and <b>radiating (R)</b>. This course focuses on Q.</p>
+    <p class="hand">Energy is like money moving between bank accounts. It's never used up. It just changes accounts.</p>
+    <h3>System, surroundings, and which way energy flows</h3>
+    <ul>
+      <li>The <b>system</b> is what you're studying (the circle on a bar graph). Everything else is the <b>surroundings</b>.</li>
+      <li>Energy flows by heating from <b>hotter to colder</b>.</li>
+      <li>System gets warmer or moves to a higher-energy phase ‚Üí energy flowed <b>in</b>. Colder or a lower-energy phase ‚Üí energy flowed <b>out</b>.</li>
+      <li>Energy before + energy in ‚àí energy out = energy after.</li>
+    </ul>
+    <div class="trap"><b>Traps:</b> "Cold" never flows. When you hold an ice cube, energy flows <i>out of your hand</i> into the ice, which is why your hand feels cold. And energy is never "used up" or "lost". A cooling cup of coffee transferred its energy to the air, cup and table.</div>
+    <div class="must"><b>Same temperature, different E<sub>th</sub></b>A cup of water and a bathtub of water are both at 40 ¬∞C. The particles have the same average speed, but the bathtub has far more particles (more mass), so it has <b>more E<sub>th</sub></b>. Temperature tells you particle speed. It is not the same thing as total thermal energy.</div>
+  </div>
+
+  <!-- 2 -->
+  <div class="sec" id="s-kmt">
+    <h2><span class="num">SECTION 2</span>Kinetic Molecular Theory</h2>
+    <p><b>The three key points</b> from the reading:</p>
+    <ol>
+      <li>Matter is made of tiny particles in <b>constant random motion</b>.</li>
+      <li>Particles have <b>long-range attractions and short-range repulsions</b>. Attractions lower the energy (E<sub>ph</sub>). Repulsions raise it.</li>
+      <li>A <b>hotter</b> sample's particles move faster, on average, than a colder sample's.</li>
+    </ol>
+    <div class="tw"><table>
+      <thead><tr><th>State</th><th>Particles</th><th>E<sub>ph</sub> bars</th></tr></thead>
+      <tbody>
+        <tr><td><b>Solid</b></td><td>Vibrate, locked in an orderly array</td><td class="num">1</td></tr>
+        <tr><td><b>Liquid</b></td><td>Touching but free to move past one another</td><td class="num">2</td></tr>
+        <tr><td><b>Gas</b></td><td>Moving very rapidly, widely separated, completely broken free</td><td class="num">4</td></tr>
+      </tbody>
+    </table></div>
+    <p><b>Particle diagrams</b> (the heating and cooling curve worksheet asks you to sketch these):</p>
+    <div class="fig" id="figStates"></div>
+    <p class="hand">Solid = everyone in their seats. Liquid = the hallway between periods. Gas = the last bell.</p>
+    <div class="trap"><b>Traps:</b> liquid particles are still <b>touching</b>, not spread out like a gas. Solid particles don't stop moving; they vibrate in place. Particles never get bigger when heated, they just move faster. During a phase change, draw <b>both</b> states (for melting, an ordered block surrounded by jumbled liquid).</div>
+    <div class="must"><b>The big idea behind every curve</b>When energy goes into a sample, <b>either</b> the particles speed up (temperature rises, E<sub>th</sub> ‚Üë) <b>or</b> they get pulled apart (phase change, E<sub>ph</sub> ‚Üë), but <b>not both at the same time</b>. That's why heating curves have slopes and flat sections.</div>
+  </div>
+
+  <!-- 3 -->
+  <div class="sec" id="s-bars">
+    <h2><span class="num">SECTION 3</span>Energy bar graphs (Review Q1)</h2>
+    <p>An energy bar graph shows the energy in the system before and after a change, plus the energy that flowed in or out.</p>
+    <ol>
+      <li><b>Decide what's in the system</b> (the circle). Everything else is the surroundings.</li>
+      <li><b>Decide whether E<sub>ch</sub> is involved.</b> Same substance before and after? Then ignore it.</li>
+      <li><b>Assign E<sub>ph</sub></b> by phase: solid = 1 bar, liquid = 2, gas = 4.</li>
+      <li><b>Assign E<sub>th</sub></b> by temperature. The exact numbers are your choice, but be consistent. Class choices: hot = 4, room temperature = 2, cold liquid = 1, below freezing (like ‚àí8 ¬∞C) = less than 1.</li>
+      <li><b>Count the bars</b> before and after. The difference is <b>Q</b>. If the total went up, energy flowed <b>in</b> (arrow into the circle, +Q). If it went down, energy flowed <b>out</b> (‚àíQ).</li>
+    </ol>
+    <div class="fig" id="figBars"></div>
+    <div class="must"><b>Make up your own (Review Q1)</b>Example: <i>a pot of room-temperature water boils away completely into steam at 100 ¬∞C.</i> Initial: E<sub>th</sub> 2, E<sub>ph</sub> 2 (liquid), total 4. Final: E<sub>th</sub> 4 (hot), E<sub>ph</sub> 4 (gas), total 8. So <b>Q = +4 bars, flowing in</b>.</div>
+    <p class="hand">Bars have to balance, like a bank statement.</p>
+    <div class="trap"><b>Traps:</b> during a phase change at constant temperature (like ice melting at 0 ¬∞C), E<sub>th</sub> stays the <b>same</b> and only E<sub>ph</sub> changes. Don't forget to show the Q arrow and its direction.</div>
+  </div>
+
+  <!-- 4 -->
+  <div class="sec" id="s-curves">
+    <h2><span class="num">SECTION 4</span>Heating and cooling curves (Review Q2‚Äì3)</h2>
+    <div class="grid2">
+      <div class="must"><b>Sloped section</b>Temperature is changing, so <b>E<sub>th</sub> is changing</b>. One phase is present. Use <span class="mono">Q = mcŒîT</span>.</div>
+      <div class="must"><b>Flat section (plateau)</b>A phase change is happening, so <b>E<sub>ph</sub> is changing</b> and the temperature stays constant. Two phases are present. Use <span class="mono">Q = mH<sub>f</sub></span> or <span class="mono">mH<sub>v</sub></span>.</div>
+    </div>
+    <p class="hand">Slope = speed (E<sub>th</sub>). Flat = phase (E<sub>ph</sub>).</p>
+    <p><b>Review Q2‚Äì3 ¬∑ the warming curve, labeled:</b></p>
+    <div class="fig" id="figReviewCurve"></div>
+    <details class="work"><summary>Heating curve practice (Graph 1, A ‚Üí F)</summary><div>
+      <div class="tw"><table><thead><tr><th>Section</th><th>Phase(s)</th><th>What's happening</th><th>Energy</th></tr></thead><tbody>
+        <tr><td>A‚ÄìB</td><td>solid</td><td>Solid warms up</td><td>E<sub>th</sub> ‚Üë</td></tr>
+        <tr><td>B‚ÄìC</td><td>solid + liquid</td><td>Melting (at the melting point)</td><td>E<sub>ph</sub> ‚Üë</td></tr>
+        <tr><td>C‚ÄìD</td><td>liquid</td><td>Liquid warms up</td><td>E<sub>th</sub> ‚Üë</td></tr>
+        <tr><td>D‚ÄìE</td><td>liquid + gas</td><td>Boiling (at the boiling point)</td><td>E<sub>ph</sub> ‚Üë</td></tr>
+        <tr><td>E‚ÄìF</td><td>gas</td><td>Gas warms up</td><td>E<sub>th</sub> ‚Üë</td></tr>
+      </tbody></table></div>
+      <p>Particle sketches: solid = packed and orderly, vibrating; liquid = touching but jumbled; gas = far apart with long motion tails.</p>
+    </div></details>
+    <details class="work"><summary>Cooling curve practice (Graph 2, A ‚Üí F)</summary><div>
+      <div class="tw"><table><thead><tr><th>Section</th><th>Phase(s)</th><th>What's happening</th><th>Energy</th></tr></thead><tbody>
+        <tr><td>A‚ÄìB</td><td>gas</td><td>Gas cools</td><td>E<sub>th</sub> ‚Üì</td></tr>
+        <tr><td>B‚ÄìC</td><td>gas + liquid</td><td>Condensing</td><td>E<sub>ph</sub> ‚Üì</td></tr>
+        <tr><td>C‚ÄìD</td><td>liquid</td><td>Liquid cools</td><td>E<sub>th</sub> ‚Üì</td></tr>
+        <tr><td>D‚ÄìE</td><td>liquid + solid</td><td>Freezing</td><td>E<sub>ph</sub> ‚Üì</td></tr>
+        <tr><td>E‚ÄìF</td><td>solid</td><td>Solid cools</td><td>E<sub>th</sub> ‚Üì</td></tr>
+      </tbody></table></div>
+      <p>Note the curve crosses below 0 on the graph only because its axis is in ¬∞C. That tells you nothing about which substance it is.</p>
+    </div></details>
+    <div class="must"><b>Why is the boiling plateau longer than the melting plateau?</b>Boiling takes far more energy per gram than melting: H<sub>v</sub> = 2260 J/g vs. H<sub>f</sub> = 334 J/g, about <b>7 times as much</b>. Gas particles must break completely free of each other, while melting only loosens them. With a steady burner, the bigger energy job takes longer, so the boiling plateau is longer. The bar graphs show the same idea: E<sub>ph</sub> jumps 2 ‚Üí 4 for boiling but only 1 ‚Üí 2 for melting.</div>
+    <div class="trap"><b>Traps:</b> never label a flat section E<sub>th</sub>. If the temperature isn't changing, E<sub>th</sub> isn't changing. Freezing happens at the same temperature as melting, and condensing at the same temperature as boiling.</div>
+  </div>
+
+  <!-- 5 -->
+  <div class="sec" id="s-draw">
+    <h2><span class="num">SECTION 5</span>Drawing temperature-time graphs (Temp-Time practice, Review Q4‚Äì5)</h2>
+    <p><b>Before doing any math, sketch the curve.</b> Mark the starting temperature, the melting and boiling points that lie between start and finish, and the final temperature. Each temperature range is a slope. Each melting or boiling point you cross is a flat section.</p>
+    <p class="hand">Ask: do I cross the melting point? Do I cross the boiling point? Each yes = one flat section.</p>
+    <div class="trap"><b>Watch out:</b> if the starting temperature <i>is</i> the melting or boiling point (liquid water at 100 ¬∞C, hexane gas at 69 ¬∞C), the graph <b>starts</b> with a flat section. And only draw a plateau for a phase change that actually happens. Lauric acid heated from room temperature to 150 ¬∞C melts at 43 ¬∞C but never reaches its boiling point (299 ¬∞C), so it has only one plateau.</div>
+    <p><b>Temp-Time Graphs worksheet, all six answers:</b></p>
+    <div class="fig" id="figTT"></div>
+    <p><b>Review Q4 and Q5:</b></p>
+    <div class="fig" id="figReview45"></div>
+  </div>
+
+  <!-- 6 -->
+  <div class="sec" id="s-heat">
+    <h2><span class="num">SECTION 6</span>Temperature changes: Q = mcŒîT</h2>
+    <p>From the specific heat notes: the heat needed is proportional to the <b>mass</b> (double the mass, double Q) and to the <b>temperature change</b> (triple ŒîT, triple Q). Together, Q ‚àù m¬∑ŒîT, and the constant is the specific heat, c.</p>
+    <div class="fig" id="figQ"></div>
+    <div class="eq"><span class="hi">Q = m ¬∑ c ¬∑ ŒîT</span> &nbsp;&nbsp; ŒîT = T<sub>final</sub> ‚àí T<sub>initial</sub> &nbsp;&nbsp; ŒîT = Q / (m¬∑c)</div>
+    <p><b>Specific heat (c)</b> is the energy needed to raise <b>1 g by 1 ¬∞C</b>. Reason it out instead of plugging in. Water needs 4.18 J for each gram for each degree, so multiply by the grams and by the degrees.</p>
+    <div class="tw"><table>
+      <thead><tr><th>Water constant</th><th class="num">Value</th><th>Use it for</th></tr></thead>
+      <tbody>
+        <tr><td>c of solid water (ice)</td><td class="num">2.1 J/g¬∑¬∞C</td><td>Ice warming or cooling</td></tr>
+        <tr><td>c of liquid water</td><td class="num">4.18 J/g¬∑¬∞C</td><td>Liquid warming or cooling</td></tr>
+        <tr><td>H<sub>f</sub> heat of fusion</td><td class="num">334 J/g</td><td>Melting or freezing</td></tr>
+        <tr><td>H<sub>v</sub> heat of vaporization</td><td class="num">2260 J/g</td><td>Boiling/evaporating or condensing</td></tr>
+      </tbody>
+    </table></div>
+    <div class="trap"><b>Units:</b> 1 kJ = 1000 J ¬∑ 1 kg = 1000 g ¬∑ 1 kcal = 4.18 kJ ¬∑ 2.2 lbs = 1.0 kg. Convert to J and g before using the constants.</div>
+    <details class="work"><summary>WS3 #1 ¬∑ 140 g of coffee cools from 75 ¬∞C to 20 ¬∞C. Energy released?</summary><div>
+      <div class="eq">Q = (140 g)(4.18 J/g¬∑¬∞C)(55 ¬∞C) = 32,186 J ‚âà <span class="hi">32 kJ</span></div>
+      <p>ŒîT = 75 ‚àí 20 = 55 ¬∞C. Released means it flows out of the coffee.</p></div></details>
+    <details class="work"><summary>WS3 #3 ¬∑ 65 kJ goes into 450 g of water at 20 ¬∞C. Final temperature?</summary><div>
+      <div class="eq">ŒîT = Q/(m¬∑c) = 65,000 J / (450 g √ó 4.18) = 35 ¬∞C ‚Üí T<sub>f</sub> = 20 + 35 = <span class="hi">55 ¬∞C</span></div></div></details>
+    <details class="work"><summary>WS3 #4 ¬∑ Same 65 kJ into 450 g of iron (c = 0.447) at 20 ¬∞C</summary><div>
+      <div class="eq">ŒîT = 65,000 / (450 √ó 0.447) = 323.4 ¬∞C ‚Üí T<sub>f</sub> = 343 ‚âà <span class="hi">340 ¬∞C</span></div>
+      <p>Iron's specific heat is about 9√ó smaller than water's, so the same energy raises its temperature about 9√ó as much.</p></div></details>
+    <details class="work"><summary>WS3 #6 ¬∑ 130 kcal of Cheez-Its into 2.5 kg of water at 27 ¬∞C</summary><div>
+      <div class="eq">Q = 130 kcal √ó 4.18 kJ/kcal √ó 1000 = 543,400 J</div>
+      <div class="eq">ŒîT = 543,400 / (2500 g √ó 4.18) = 52 ¬∞C ‚Üí T<sub>f</sub> = <span class="hi">79 ¬∞C</span></div></div></details>
+  </div>
+
+  <!-- 7 -->
+  <div class="sec" id="s-phase">
+    <h2><span class="num">SECTION 7</span>Phase changes: Q = mH<sub>f</sub> and Q = mH<sub>v</sub></h2>
+    <div class="eq"><span class="hi">Q = m ¬∑ H<sub>f</sub></span> (melt/freeze, 334 J/g) &nbsp;&nbsp; <span class="hi">Q = m ¬∑ H<sub>v</sub></span> (boil/condense, 2260 J/g)</div>
+    <p>There's no ŒîT in these. The temperature doesn't change during a phase change. H tells you how many joules each gram needs to change phase. Melting and boiling absorb energy; freezing and condensing release the same amount.</p>
+    <details class="work"><summary>WS3 #2 ¬∑ 2.0 lbs of sweat evaporates. Energy absorbed, in kJ?</summary><div>
+      <div class="eq">2.0 lbs √ó (1.0 kg / 2.2 lbs) √ó 1000 = 909 ‚âà 910 g</div>
+      <div class="eq">Q = (910 g)(2260 J/g) = 2,056,600 J ‚âà <span class="hi">2100 kJ</span></div></div></details>
+    <details class="work"><summary>WS3 #5 ¬∑ 450 g bag of ice at 0 ¬∞C. Energy if ‚Öî of it melts?</summary><div>
+      <div class="eq">Q = (450 g)(334 J/g) √ó ‚Öî = 100,200 J ‚âà <span class="hi">100 kJ</span></div></div></details>
+    <details class="work"><summary>WS3 #7 ¬∑ The same 543,400 J into 2.5 kg of water at its boiling point. Fraction vaporized?</summary><div>
+      <div class="eq">m = Q/H<sub>v</sub> = 543,400 / 2260 = 240 g ‚Üí 240 / 2500 = <span class="hi">9.6 % ‚âà 1/10</span></div></div></details>
+  </div>
+
+  <!-- 8 -->
+  <div class="sec" id="s-multi">
+    <h2><span class="num">SECTION 8</span>Multi-step problems (Worksheet 4)</h2>
+    <p>If more than one change happens, break the problem into steps, one per section of the curve, then add the Q's.</p>
+    <ol>
+      <li>Sketch the curve and number each section.</li>
+      <li>Slope ‚Üí Q = mcŒîT with the right c (ice 2.1, liquid 4.18). Plateau ‚Üí Q = mH<sub>f</sub> or mH<sub>v</sub>.</li>
+      <li><b>Q<sub>total</sub> = Q<sub>1</sub> + Q<sub>2</sub> + ‚Ä¶</b></li>
+      <li>If you're given the total energy and asked for a final temperature or a mass, <b>subtract</b> the steps you know first: Q<sub>left</sub> = Q<sub>total</sub> ‚àí Q<sub>1</sub>.</li>
+    </ol>
+    <details class="work"><summary>Review Q6 ¬∑ 150 g of ice at ‚àí10 ¬∞C ‚Üí liquid at 0 ¬∞C</summary><div>
+      <div class="eq">Q‚ÇÅ (warm ice) = 150 √ó 2.1 √ó 10 = 3,150 J</div>
+      <div class="eq">Q‚ÇÇ (melt) = 150 √ó 334 = 50,100 J</div>
+      <div class="eq">Q<sub>total</sub> = 53,250 J ‚âà <span class="hi">53 kJ</span></div></div></details>
+    <details class="work"><summary>Review Q7 ¬∑ 200 g of water at 40 ¬∞C ‚Üí half boiled away at 100 ¬∞C</summary><div>
+      <div class="eq">Q‚ÇÅ (warm liquid) = 200 √ó 4.18 √ó 60 = 50,160 J</div>
+      <div class="eq">Q‚ÇÇ (boil only half, 100 g) = 100 √ó 2260 = 226,000 J</div>
+      <div class="eq">Q<sub>total</sub> = 276,160 J ‚âà <span class="hi">276 kJ</span></div>
+      <p>Trap: only 100 g boils, so use 100 g in step 2, but all 200 g warms in step 1.</p></div></details>
+    <details class="work"><summary>WS4 #1 ¬∑ 150 g of ice at 0 ¬∞C melts, then warms to 25 ¬∞C</summary><div>
+      <div class="eq">50,100 J (melt) + 150 √ó 4.18 √ó 25 = 15,700 J ‚Üí <span class="hi">66 kJ</span></div></div></details>
+    <details class="work"><summary>WS4 #2 ¬∑ 325 kJ into 450 g of water at 20 ¬∞C. Mass boiled away?</summary><div>
+      <div class="eq">Q‚ÇÅ = 450 √ó 4.18 √ó 80 = 150 kJ (warm to 100 ¬∞C)</div>
+      <div class="eq">Q‚ÇÇ = 325 ‚àí 150 = 175 kJ ‚Üí m = 175,000 / 2260 = <span class="hi">77 g</span></div></div></details>
+    <details class="work"><summary>WS4 #3 ¬∑ 340 g soft drink at 25 ¬∞C ‚Üí ‚àí12 ¬∞C in a freezer</summary><div>
+      <div class="eq">cool liquid 340 √ó 4.18 √ó 25 = 35.5 kJ ¬∑ freeze 340 √ó 334 = 113.6 kJ ¬∑ cool ice 340 √ó 2.1 √ó 12 = 8.6 kJ</div>
+      <div class="eq">Q<sub>total</sub> = 158.6 kJ ‚âà <span class="hi">160 kJ removed</span></div></div></details>
+    <details class="work"><summary>WS4 #4 ¬∑ 65.0 kJ into 150 g of ice at 0 ¬∞C. Final temperature?</summary><div>
+      <div class="eq">melt: 150 √ó 334 = 50.1 kJ ‚Üí left: 65.0 ‚àí 50.1 = 14.9 kJ</div>
+      <div class="eq">ŒîT = 14,900 / (150 √ó 4.18) = 23.8 ¬∞C ‚Üí <span class="hi">23.8 ¬∞C</span></div></div></details>
+    <details class="work"><summary>WS4 #5 ¬∑ 250 kJ removed from 400 g of water at 60 ¬∞C. Does it all freeze?</summary><div>
+      <div class="eq">cool to 0 ¬∞C: 400 √ó 4.18 √ó 60 = 100 kJ ‚Üí left: 150 kJ</div>
+      <div class="eq">150,000 J could freeze 150,000 / 334 = 449 g</div>
+      <p><b>Yes, it completely freezes.</b> 449 g is more than the 400 g sample, so there is energy to spare. (Freezing 400 g takes only 133.6 kJ.)</p></div></details>
+    <details class="work"><summary>WS4 #6 ¬∑ 235 g of ice at ‚àí7.0 ¬∞C warms to 22 ¬∞C</summary><div>
+      <div class="eq">warm ice 235 √ó 2.10 √ó 7 = 3.5 kJ ¬∑ melt 235 √ó 334 = 78.5 kJ ¬∑ warm water 235 √ó 4.18 √ó 22 = 21.6 kJ</div>
+      <div class="eq">Q<sub>total</sub> = <span class="hi">104 kJ</span></div></div></details>
+    <details class="work"><summary>WS4 #7 ¬∑ The same 104 kJ removed from 40.0 g of steam at 100 ¬∞C</summary><div>
+      <div class="eq">condense: 40.0 √ó 2260 = 90.4 kJ ‚Üí left: 104 ‚àí 90.4 = 13.6 kJ</div>
+      <div class="eq">ŒîT = 13,600 / (40.0 √ó 4.18) = 81.3 ¬∞C ‚Üí T<sub>f</sub> = 100 ‚àí 81.3 = <span class="hi">18.7 ¬∞C</span></div></div></details>
+  </div>
+
+  <!-- 9 -->
+  <div class="sec" id="s-lab">
+    <h2><span class="num">SECTION 9</span>The Icy-Hot lab</h2>
+    <p>A beaker of ice water was heated steadily on a burner while the temperature was recorded every few seconds, until the water had been boiling for a few minutes.</p>
+    <div class="fig" id="figLab" style="justify-content:center"></div>
+    <div class="tw"><table>
+      <thead><tr><th>Time</th><th>What the graph does</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr><td class="mono">0‚Äì6 min</td><td>Flat near <b>0 ¬∞C</b></td><td>Ice is melting. Energy goes into E<sub>ph</sub> (pulling particles apart), so the temperature doesn't rise. Solid + liquid present.</td></tr>
+        <tr><td class="mono">6‚Äì8 min</td><td>Starts to curve up</td><td>The last bits of ice finish melting while the water warms.</td></tr>
+        <tr><td class="mono">8‚Äì15 min</td><td><b>Straight rise</b> (about 13‚Äì14 ¬∞C per min)</td><td>Only liquid. Energy goes into E<sub>th</sub>, so particles speed up and the temperature rises steadily.</td></tr>
+        <tr><td class="mono">16‚Äì20 min</td><td>Flat near <b>99 ¬∞C</b></td><td>Boiling. Energy goes into E<sub>ph</sub> again. Liquid + gas present.</td></tr>
+      </tbody>
+    </table></div>
+    <ul>
+      <li><b>Why not quite 100 ¬∞C?</b> Water boils at 100 ¬∞C only at standard pressure (760 mmHg). Lower air pressure (higher elevation, or the weather) lowers the boiling point. Probe calibration can also be off by a degree.</li>
+      <li><b>Why does the rise bend near the top?</b> As water gets hot, more energy escapes to the room and some water evaporates, so the heating slows.</li>
+      <li><b>More water, same burner?</b> The sloped part would be less steep (Q ‚àù m, so it takes longer to raise each degree).</li>
+    </ul>
+    <div class="must"><b>Reading any heating curve (new data on the test)</b>First flat section = melting point. Second flat section = boiling point. Between them it's all liquid. Length of a flat section = how long that phase change took. Warming rate = change in temperature √∑ change in time on a slope.</div>
+    <p class="hand">Ice first, then hot, then steam: two flats and one ramp.</p>
+    <div class="trap"><b>Trap:</b> the burner didn't "stop working" on the flat parts. Energy was still flowing in; it went into E<sub>ph</sub>.</div>
+  </div>
+
+  <!-- cram -->
+  <div class="sec" id="s-cram">
+    <h2><span class="num">MORNING OF THE TEST</span>Cram card</h2>
+    <div class="card stack" style="gap:10px">
+      <div class="eq wrap-ok"><span class="hi">Q = mcŒîT</span> (slope) ¬∑ <span class="hi">Q = mH<sub>f</sub></span> / <span class="hi">Q = mH<sub>v</sub></span> (flat) ¬∑ c<sub>ice</sub> 2.1 ¬∑ c<sub>water</sub> 4.18 J/g¬∑¬∞C ¬∑ H<sub>f</sub> 334 ¬∑ H<sub>v</sub> 2260 J/g</div>
+      <ul style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px">
+        <li><b>E<sub>th</sub></b> = moving particles (temperature). <b>E<sub>ph</sub></b> = arrangement/attractions (phase). <b>E<sub>ch</sub></b> = bonds within molecules (ignore).</li>
+        <li><b>Attractions lower energy</b>, so you add energy to melt or boil, and energy is released on freezing or condensing.</li>
+        <li>Energy in ‚Üí particles <b>either</b> speed up (slope) <b>or</b> pull apart (flat), never both.</li>
+        <li><b>Bar graphs:</b> E<sub>ph</sub> solid 1, liquid 2, gas 4. E<sub>th</sub>: hot 4, room 2, cold liquid 1, below 0 ¬∞C &lt;1. Q = final total ‚àí initial total.</li>
+        <li>Transfer: heating Q, working W, radiating R.</li>
+        <li><b>Sketch the curve first.</b> One step per section, then add. Given a total? Subtract the known steps.</li>
+        <li>Convert: kJ √ó1000 ‚Üí J ¬∑ kg √ó1000 ‚Üí g ¬∑ kcal √ó 4.18 ‚Üí kJ ¬∑ 2.2 lbs = 1 kg.</li>
+        <li><b>Icy-Hot:</b> flat at 0 (melting, E<sub>ph</sub>), straight rise (E<sub>th</sub>), flat near 100 (boiling, E<sub>ph</sub>).</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FLASHCARDS ================= -->
+<section class="panel" data-panel="cards" hidden>
+  <div class="stack">
+    <span class="eyebrow">Step 3 ¬∑ Memorize it</span>
+    <h1>Flashcards</h1>
+    <p class="lede">Say the answer out loud before you flip. Mark "Still learning" to see the card again in this round.</p>
+  </div>
+  <div class="fc-wrap">
+    <div class="row" style="justify-content:space-between"><span class="timer" id="fcCount"></span><button class="btn ghost" id="fcShuffle">Shuffle all</button></div>
+    <button class="fc" id="fc" aria-live="polite"><div class="fc-in"><div class="fc-face front"><span class="eyebrow" id="fcTag"></span><div class="big" id="fcFront"></div><span class="muted" style="font-size:14px">Tap to flip</span></div><div class="fc-face back"><span class="eyebrow">Answer</span><div id="fcBack"></div></div></div></button>
+    <div class="row"><button class="btn ghost" id="fcAgain">Still learning</button><button class="btn" id="fcGot">Got it</button></div>
+  </div>
+</section>
+
+<!-- ================= POST-TEST ================= -->
+<section class="panel" data-panel="post" hidden>
+  <div class="stack">
+    <span class="eyebrow">Step 4 ¬∑ After studying</span>
+    <h1>Post-test</h1>
+    <p class="lede">Same topics as the pre-test, all new questions. Submit to compare your before and after scores.</p>
+  </div>
+  <div class="stack" id="postQ"></div>
+  <div class="row"><button class="btn" id="postSubmit">Submit post-test</button><button class="btn ghost" id="postReset">Start over</button></div>
+  <div class="stack" id="postResult"></div>
+</section>
+
+<!-- ================= MOCK EXAM ================= -->
+<section class="panel" data-panel="exam" hidden>
+  <div class="stack">
+    <span class="eyebrow">Step 5 ¬∑ Dress rehearsal</span>
+    <h1>Mock Unit 3 exam</h1>
+    <p class="lede">Formatted like your test: multiple choice, worksheet-style problems, Icy-Hot lab questions, and written explanations like the review sheet. Use the water constants: c<sub>ice</sub> 2.1, c<sub>water</sub> 4.18 J/g¬∑¬∞C, H<sub>f</sub> 334 J/g, H<sub>v</sub> 2260 J/g.</p>
+    <div class="row"><button class="btn ghost" id="timerBtn">Start timer</button><span class="timer" id="timerOut">Not timed</span></div>
+  </div>
+  <div class="stack" id="examQ"></div>
+  <div class="row"><button class="btn" id="examSubmit">Submit exam</button><button class="btn ghost" id="examReset">Start over</button></div>
+  <div class="stack" id="examResult"></div>
+</section>
+
+</main>
+
+<script>
+(function(){
+const $ = s => document.querySelector(s);
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem('u3-'+k); return v ? JSON.parse(v) : d; }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem('u3-'+k, JSON.stringify(v)); }catch(e){} }
+};
+
+/* ---------- tabs ---------- */
+const tabs = [...document.querySelectorAll('.tab')];
+function show(name){
+  if(!document.querySelector('[data-panel="'+name+'"]')) name = 'plan';
+  tabs.forEach(t => t.setAttribute('aria-selected', t.dataset.tab === name ? 'true' : 'false'));
+  document.querySelectorAll('[data-panel]').forEach(p => p.hidden = p.dataset.panel !== name);
+  store.set('tab', name);
+}
+function bindJumps(root){
+  root.querySelectorAll('[data-jump]').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault(); show('guide');
+    const el = document.getElementById(a.dataset.jump); if(el) el.scrollIntoView({behavior:'smooth'});
+  }));
+}
+tabs.forEach(t => t.addEventListener('click', () => { show(t.dataset.tab); window.scrollTo(0,0); }));
+bindJumps(document);
+const h = (location.hash||'').slice(1);
+show(['plan','pre','guide','cards','post','exam'].includes(h) ? h : store.get('tab','plan'));
+
+/* ---------- topics ---------- */
+const TOPICS = {
+  energy:{name:'Energy storage & transfer', sec:'s-energy', can:'Define Eth, Eph, Ech; name Q, W, R; give the direction of energy flow between system and surroundings'},
+  kmt:   {name:'Kinetic theory', sec:'s-kmt', can:'Draw solid, liquid, gas particle diagrams; explain "speed up OR pull apart, not both"'},
+  bars:  {name:'Energy bar graphs', sec:'s-bars', can:'Draw initial/final bars and the Q arrow for any change'},
+  curves:{name:'Heating & cooling curves', sec:'s-curves', can:'Label phases on each section and say whether Eth or Eph is changing'},
+  draw:  {name:'Drawing temp-time graphs', sec:'s-draw', can:'Sketch a curve from a description using melting and boiling points'},
+  heat:  {name:'Q = mcŒîT', sec:'s-heat', can:'Find Q, ŒîT or final temperature; convert J/kJ, kg/g, kcal'},
+  phase: {name:'Q = mHf / mHv', sec:'s-phase', can:'Find energy or mass for melting, freezing, boiling, condensing'},
+  multi: {name:'Multi-step problems', sec:'s-multi', can:'Break a change into steps, add the Qs, or subtract to find what is left'},
+  lab:   {name:'Icy-Hot lab', sec:'s-lab', can:'Explain each part of the Icy-Hot graph in terms of Eth and Eph'}
+};
+const ticks = store.get('ticks', {});
+$('#topicList').innerHTML = Object.entries(TOPICS).map(([k,t]) =>
+  `<label class="topic"><input type="checkbox" id="tk-${k}" data-k="${k}" ${ticks[k]?'checked':''}><div><b>${t.name}</b><span>${t.can}</span></div></label>`).join('');
+$('#topicList').addEventListener('change', e => { const k = e.target.dataset.k; if(!k) return; ticks[k] = e.target.checked; store.set('ticks', ticks); });
+
+/* ---------- SVG helpers ---------- */
+const NS = 'stroke-linecap="round" stroke-linejoin="round"';
+const MONO = 'font-family="JetBrains Mono, monospace"', BODY = 'font-family="Atkinson Hyperlegible, sans-serif"';
+function fig(svg, cap){ return `<figure>${svg}<figcaption>${cap}</figcaption></figure>`; }
+
+/* temperature-time sketch. pts: [[t, T], ...]; ticks: temps to label; labs: one label per segment */
+function tt({pts, ticks=[], labs=[], w=260, h=180}){
+  const L=50, R=w-12, T=16, B=h-24;
+  const xs = pts.map(p=>p[0]), ys = pts.map(p=>p[1]).concat(ticks);
+  const x0=Math.min(...xs), x1=Math.max(...xs); let y0=Math.min(...ys), y1=Math.max(...ys);
+  const pad = (y1-y0)*0.14 || 10; y0 -= pad; y1 += pad;
+  const sx = x => L + 6 + (x-x0)/(x1-x0||1)*(R-L-60), sy = y => B - (y-y0)/(y1-y0)*(B-T);
+  let g = '';
+  ticks.forEach(t => { g += `<line x1="${L}" y1="${sy(t)}" x2="${R}" y2="${sy(t)}" stroke="var(--line)" stroke-dasharray="4 4"/><text x="${L-6}" y="${sy(t)+4}" text-anchor="end" font-size="11" fill="var(--muted)" ${MONO}>${t}</text>`; });
+  const path = 'M' + pts.map(p => sx(p[0]).toFixed(1)+','+sy(p[1]).toFixed(1)).join(' L');
+  let lab = '';
+  for(let i=0;i<pts.length-1;i++){
+    const t = labs[i]; if(!t) continue;
+    const a = pts[i], b = pts[i+1], mx = (sx(a[0])+sx(b[0]))/2, my = (sy(a[1])+sy(b[1]))/2;
+    if(a[1]===b[1]) lab += `<text x="${mx}" y="${my-7}" text-anchor="middle" font-size="11" font-weight="700" fill="var(--redpen)" ${BODY}>${t}</text>`;
+    else lab += `<text x="${mx+7}" y="${my + (b[1]>a[1]?10:-4)}" text-anchor="start" font-size="11" font-weight="700" fill="var(--redpen)" ${BODY}>${t}</text>`;
+  }
+  const dots = pts.map(p=>`<circle cx="${sx(p[0])}" cy="${sy(p[1])}" r="3.2" fill="var(--marker)"/>`).join('');
+  return `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="temperature-time graph">
+    ${g}<line x1="${L}" y1="${T-6}" x2="${L}" y2="${B}" stroke="var(--ink)" stroke-width="2.2" ${NS}/><line x1="${L}" y1="${B}" x2="${R}" y2="${B}" stroke="var(--ink)" stroke-width="2.2" ${NS}/>
+    <path d="${path}" fill="none" stroke="var(--marker)" stroke-width="3" ${NS}/>${dots}${lab}
+    <text x="4" y="11" font-size="11" fill="var(--muted)" ${BODY}>T (¬∞C)</text>
+    <text x="${(L+R)/2}" y="${h-6}" text-anchor="middle" font-size="11" fill="var(--muted)" ${BODY}>time</text></svg>`;
+}
+
+/* energy bar graph: initial | system + Q | final */
+function bargraph({ith, iph, fth, fph, sys='system', w=360, h=190}){
+  const B=h-34, T=22, unit=(B-T)/5;
+  function panel(x, th, ph, title){
+    let s = `<text x="${x+55}" y="14" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)" ${BODY}>${title}</text>`;
+    for(let i=1;i<=5;i++) s += `<line x1="${x}" y1="${B-i*unit}" x2="${x+110}" y2="${B-i*unit}" stroke="var(--line)" stroke-dasharray="5 4"/>`;
+    [[th,'th'],[ph,'ph'],[0,'ch']].forEach(([v,n],j)=>{
+      const bx = x+12+j*34;
+      if(v>0) s += `<rect x="${bx}" y="${B-v*unit}" width="24" height="${v*unit}" fill="var(--bar)" stroke="var(--ink)" stroke-width="1.5"/>`;
+      s += `<text x="${bx+12}" y="${B+15}" text-anchor="middle" font-size="12" fill="var(--ink)" ${BODY}>E<tspan font-size="9" dy="3">${n}</tspan></text>`;
+    });
+    s += `<line x1="${x}" y1="${T-6}" x2="${x}" y2="${B}" stroke="var(--ink)" stroke-width="2"/><line x1="${x}" y1="${B}" x2="${x+110}" y2="${B}" stroke="var(--ink)" stroke-width="2"/>`;
+    s += `<text x="${x+55}" y="${h-2}" text-anchor="middle" font-size="12" fill="var(--muted)" ${MONO}>${+(th+ph).toFixed(1)} bars</text>`;
+    return s;
+  }
+  const q = +((fth+fph)-(ith+iph)).toFixed(1);
+  const cx = w/2, cy = (T+B)/2+6;
+  let arrow = '';
+  if(q !== 0){
+    const out = q < 0;
+    const x1 = out ? cx+12 : cx+42, y1 = out ? cy-12 : cy-44, x2 = out ? cx+40 : cx+14, y2 = out ? cy-42 : cy-14;
+    arrow = `<defs><marker id="ah${Math.abs(ith*7+iph*13+fth*17+fph*19)|0}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--heat)"/></marker></defs>
+      <line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--heat)" stroke-width="4" marker-end="url(#ah${Math.abs(ith*7+iph*13+fth*17+fph*19)|0})"/>
+      <text x="${cx}" y="${T+2}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--heat)" ${MONO}>Q = ${q>0?'+':''}${q}</text>`;
+  } else arrow = `<text x="${cx}" y="${T+2}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--muted)" ${MONO}>Q = 0</text>`;
+  return `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="energy bar graph">
+    ${panel(6, ith, iph, 'Initial')}${panel(w-118, fth, fph, 'Final')}
+    <circle cx="${cx}" cy="${cy}" r="26" fill="var(--card)" stroke="var(--ink)" stroke-width="1.8"/>
+    <text x="${cx}" y="${cy+4}" text-anchor="middle" font-size="11" fill="var(--ink)" ${BODY}>${sys}</text>${arrow}</svg>`;
+}
+
+/* particle diagram for one state of matter */
+function stateBox(state){
+  const S = 130; let s = `<svg viewBox="0 0 ${S} ${S}" width="${S}" height="${S}" role="img" aria-label="${state} particles"><rect x="3" y="3" width="${S-6}" height="${S-6}" rx="8" fill="var(--card)" stroke="var(--ink)" stroke-width="2"/>`;
+  const dot = (x,y) => `<circle cx="${x}" cy="${y}" r="8" fill="var(--marker)"/>`;
+  if(state==='solid'){
+    for(let i=0;i<5;i++) for(let j=0;j<5;j++){ const x=25+i*20, y=25+j*20; s += dot(x,y); }
+    [[25,25],[85,45],[45,85],[105,105]].forEach(([x,y])=>{ s += `<path d="M${x-12} ${y-3} l-3 3 l3 3 M${x+12} ${y-3} l3 3 l-3 3" fill="none" stroke="var(--redpen)" stroke-width="1.5"/>`; });
+  } else if(state==='liquid'){
+    [[18,112],[36,112],[54,112],[72,112],[90,112],[108,112],[27,96],[45,95],[63,97],[81,95],[99,96],[20,80],[38,79],[58,81],[76,79],[95,81],[112,82],[48,64]].forEach(([x,y])=>{ s += dot(x,y); });
+    s += `<path d="M30 60 q8 -6 16 0" fill="none" stroke="var(--redpen)" stroke-width="1.5"/><path d="M84 62 q8 -6 16 0" fill="none" stroke="var(--redpen)" stroke-width="1.5"/>`;
+  } else {
+    [[28,30,-1,-.6],[98,28,1,-.4],[64,66,.7,.7],[24,100,-.8,.6],[104,98,.9,.5],[70,22,-.2,-1]].forEach(([x,y,dx,dy])=>{
+      s += `<line x1="${x}" y1="${y}" x2="${x-dx*22}" y2="${y-dy*22}" stroke="var(--redpen)" stroke-width="2"/><line x1="${x+dy*4}" y1="${y-dx*4}" x2="${x+dy*4-dx*16}" y2="${y-dx*4-dy*16}" stroke="var(--redpen)" stroke-width="2"/>` + dot(x,y);
+    });
+  }
+  return s + '</svg>';
+}
+
+/* ---------- guide figures ---------- */
+$('#figStates').innerHTML = fig(stateBox('solid'), '<b>Solid</b>: packed in a fixed pattern, vibrating in place') + fig(stateBox('liquid'), '<b>Liquid</b>: touching but jumbled, sliding past each other') + fig(stateBox('gas'), '<b>Gas</b>: far apart, moving fast in all directions');
+$('#figBars').innerHTML =
+  fig(bargraph({ith:4, iph:2, fth:2, fph:2, sys:'coffee'}), 'Hot coffee cools to room temperature: 6 bars ‚Üí 4 bars, so 2 bars leave as Q.') +
+  fig(bargraph({ith:0.5, iph:1, fth:2, fph:2, sys:'ice tray'}), 'Ice at ‚àí8 ¬∞C becomes room-temperature water: 1.5 ‚Üí 4 bars, so +2.5 bars flow in.');
+
+$('#figReviewCurve').innerHTML = fig(tt({pts:[[0,-20],[1,0],[3,0],[5,100],[8,100]], ticks:[0,100], labs:['solid ¬∑ Eth‚Üë','solid + liquid ¬∑ Eph‚Üë','liquid ¬∑ Eth‚Üë','liquid + gas ¬∑ Eph‚Üë'], w:340, h:210}), 'Slopes: one phase, E<sub>th</sub> changing. Flat sections: two phases, E<sub>ph</sub> changing (mp = 0 ¬∞C, bp = 100 ¬∞C for water).');
+
+$('#figTT').innerHTML = [
+  fig(tt({pts:[[0,80],[2,0],[4,0],[5,-5]], ticks:[80,0,-5], labs:['l ¬∑ Eth‚Üì','freeze ¬∑ Eph‚Üì','s ¬∑ Eth‚Üì']}), '1 ¬∑ Water 80 ¬∞C ‚Üí ‚àí5 ¬∞C'),
+  fig(tt({pts:[[0,20],[1,43],[3,43],[5,150]], ticks:[20,43,150], labs:['s ¬∑ Eth‚Üë','melt ¬∑ Eph‚Üë','l ¬∑ Eth‚Üë']}), '2 ¬∑ Lauric acid 20 ¬∞C ‚Üí 150 ¬∞C (no boiling)'),
+  fig(tt({pts:[[0,900],[2,801],[4,801]], ticks:[900,801], labs:['l ¬∑ Eth‚Üì','freeze ¬∑ Eph‚Üì']}), '3 ¬∑ NaCl 900 ¬∞C ‚Üí frozen at 801 ¬∞C'),
+  fig(tt({pts:[[0,-200],[2,-191.5],[4,-191.5]], ticks:[-200,-191.5], labs:['l ¬∑ Eth‚Üë','boil ¬∑ Eph‚Üë']}), '4 ¬∑ CO ‚àí200 ¬∞C ‚Üí all gas at ‚àí191.5 ¬∞C'),
+  fig(tt({pts:[[0,100],[2,100],[4,200]], ticks:[100,200], labs:['boil ¬∑ Eph‚Üë','g ¬∑ Eth‚Üë']}), '5 ¬∑ Liquid water 100 ¬∞C ‚Üí steam 200 ¬∞C'),
+  fig(tt({pts:[[0,69],[2,69],[4,0]], ticks:[69,0], labs:['condense ¬∑ Eph‚Üì','l ¬∑ Eth‚Üì']}), '6 ¬∑ Hexane gas 69 ¬∞C ‚Üí liquid 0 ¬∞C')
+].join('');
+$('#figReview45').innerHTML =
+  fig(tt({pts:[[0,-10],[1.5,0],[4,0]], ticks:[-10,0], labs:['ice warms','melts']}), 'Q4 ¬∑ 150 g ice ‚àí10 ¬∞C ‚Üí liquid 0 ¬∞C') +
+  fig(tt({pts:[[0,40],[2,100],[4,100]], ticks:[40,100], labs:['water warms','half boils']}), 'Q5 ¬∑ 200 g water 40 ¬∞C ‚Üí half boiled at 100 ¬∞C');
+
+$('#figQ').innerHTML = (function(){
+  const cells = [['50 g','+10 ¬∞C','+Q'],['100 g','+10 ¬∞C','+2Q'],['50 g','+30 ¬∞C','+3Q'],['100 g','+30 ¬∞C','+6Q']];
+  return `<div class="tw" style="flex:1 1 100%"><table><thead><tr><th>Beaker</th><th class="num">Mass</th><th class="num">ŒîT</th><th class="num">Heat</th><th>Because</th></tr></thead><tbody>
+  ${cells.map((c,i)=>`<tr><td>${i+1}</td><td class="num">${c[0]}</td><td class="num">${c[1]}</td><td class="num"><b>${c[2]}</b></td><td>${['starting point','double the mass ‚Üí Q ‚àù m','triple ŒîT ‚Üí Q ‚àù ŒîT','both ‚Üí Q ‚àù m¬∑ŒîT'][i]}</td></tr>`).join('')}
+  </tbody></table></div>`;
+})();
+
+/* Icy-Hot sample data (digitized from the class graph) */
+const LAB = [[0,0.2],[2,0.1],[4,0.2],[5,0.5],[6,0.9],[6.8,1.6],[7.3,3],[7.6,4.8],[8,11],[9,25],[10,39],[11,53],[12,66],[13,77],[14,86],[15,93],[16,98.5],[16.4,99.3],[17.5,98.9],[20,98.6]];
+function labGraph(w=340, h=230){
+  const L=42,R=w-12,T=12,B=h-34, sx=t=>L+t/20*(R-L), sy=v=>B-v/100*(B-T);
+  let g='';
+  [0,5,10,15,20].forEach(t=>{ g+=`<line x1="${sx(t)}" y1="${T}" x2="${sx(t)}" y2="${B}" stroke="var(--line)"/><text x="${sx(t)}" y="${B+15}" text-anchor="middle" font-size="11" fill="var(--muted)" ${MONO}>${t}</text>`; });
+  [0,20,40,60,80,100].forEach(v=>{ g+=`<line x1="${L}" y1="${sy(v)}" x2="${R}" y2="${sy(v)}" stroke="var(--line)"/><text x="${L-6}" y="${sy(v)+4}" text-anchor="end" font-size="11" fill="var(--muted)" ${MONO}>${v}</text>`; });
+  const line = LAB.map(p=>`${sx(p[0]).toFixed(1)},${sy(p[1]).toFixed(1)}`).join(' ');
+  return `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="Icy-Hot sample data, temperature versus time">${g}
+    <polyline points="${line}" fill="none" stroke="var(--redpen)" stroke-width="2.6" ${NS}/>
+    <text x="${(L+R)/2}" y="${h-2}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)" ${BODY}>Time (min)</text>
+    <text x="11" y="${(T+B)/2}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)" transform="rotate(-90 11 ${(T+B)/2})" ${BODY}>Temperature (¬∞C)</text></svg>`;
+}
+$('#figLab').innerHTML = fig(labGraph(), 'Icy-Hot sample data from class');
+
+/* Substance X: new heating data for the mock exam */
+const XDATA = [[0,20],[1,34],[2,48],[3,62],[4,62],[5,62],[6,62],[7,76],[8,90],[9,104],[10,118],[11,118],[12,118],[13,118],[14,118],[15,118],[16,118]];
+function xGraph(w=340, h=230){
+  const L=42,R=w-12,T=12,B=h-34, sx=t=>L+t/16*(R-L), sy=v=>B-v/140*(B-T);
+  let g='';
+  [0,4,8,12,16].forEach(t=>{ g+=`<line x1="${sx(t)}" y1="${T}" x2="${sx(t)}" y2="${B}" stroke="var(--line)"/><text x="${sx(t)}" y="${B+15}" text-anchor="middle" font-size="11" fill="var(--muted)" ${MONO}>${t}</text>`; });
+  [0,20,40,60,80,100,120,140].forEach(v=>{ g+=`<line x1="${L}" y1="${sy(v)}" x2="${R}" y2="${sy(v)}" stroke="var(--line)"/><text x="${L-6}" y="${sy(v)+4}" text-anchor="end" font-size="11" fill="var(--muted)" ${MONO}>${v}</text>`; });
+  const line = XDATA.map(p=>`${sx(p[0]).toFixed(1)},${sy(p[1]).toFixed(1)}`).join(' ');
+  const dots = XDATA.map(p=>`<circle cx="${sx(p[0])}" cy="${sy(p[1])}" r="3" fill="var(--marker)"/>`).join('');
+  return `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="Substance X heating data">${g}
+    <polyline points="${line}" fill="none" stroke="var(--marker)" stroke-width="2.6" ${NS}/>${dots}
+    <text x="${(L+R)/2}" y="${h-2}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)" ${BODY}>Time (min)</text>
+    <text x="11" y="${(T+B)/2}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)" transform="rotate(-90 11 ${(T+B)/2})" ${BODY}>Temperature (¬∞C)</text></svg>`;
+}
+function xBlock(){
+  const half = Math.ceil(XDATA.length/2);
+  const rows = XDATA.slice(0,half).map((r,i)=>{ const r2 = XDATA[i+half]; return `<tr><td class="num">${r[0]}</td><td class="num">${r[1]}</td><td class="num">${r2?r2[0]:''}</td><td class="num">${r2?r2[1]:''}</td></tr>`; }).join('');
+  return `<div class="part-h"><h3>New data: Substance X</h3><p class="muted">A student heats solid Substance X at a steady rate and records its temperature every minute.</p></div>
+    <div class="grid2"><div class="fig" style="justify-content:center">${fig(xGraph(), 'Substance X heating data')}</div>
+    <div class="tw"><table><thead><tr><th class="num">min</th><th class="num">¬∞C</th><th class="num">min</th><th class="num">¬∞C</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
+}
+
+/* ---------- question banks ---------- */
+const PRE = [
+  {t:'energy', q:'Energy stored by the motion of particles is called', o:['phase energy (Eph)','thermal energy (Eth)','chemical energy (Ech)','radiant energy'], a:1, ex:'Eth = moving particles. It depends on their mass and speed.'},
+  {t:'energy', q:'Phase energy (Eph) is stored because of', o:['how fast the particles move','the arrangement of particles that attract each other','bonds between atoms within a molecule','the color of the substance'], a:1, ex:'Eph comes from the arrangement of attracting particles. Ech is bonds within molecules.'},
+  {t:'kmt', q:'Which phase has the greatest phase energy?', o:['Solid','Liquid','Gas','They are all equal'], a:2, ex:'Solid < liquid < gas. Gas particles have completely broken free of each other.'},
+  {t:'bars', q:'In class energy bar graphs, how many Eph bars does a liquid get?', o:['1','2','3','4'], a:1, ex:'Solid 1, liquid 2, gas 4.'},
+  {t:'bars', q:'A cup of hot coffee cools to room temperature. In its energy bar graph,', o:['Eph drops and Q flows in','Eth drops and Q flows out of the system','Eth rises and Q flows in','nothing changes'], a:1, ex:'Lower temperature means fewer Eth bars, and the missing bars leave the coffee as Q.'},
+  {t:'curves', q:'On a heating curve, a flat (horizontal) section means', o:['the substance is cooling','the temperature is rising','a phase change is happening and Eph is increasing','no energy is being added'], a:2, ex:'Energy is still going in, but it pulls particles apart (Eph) instead of speeding them up.'},
+  {t:'curves', q:'On a heating curve, a sloped section means', o:['Eth is changing (temperature changes)','Eph is changing','two phases are present','the substance is boiling'], a:0, ex:'Slope = temperature change = Eth. One phase present.'},
+  {t:'draw', q:'Lauric acid melts at 43 ¬∞C and boils at 299 ¬∞C. A sample at 20 ¬∞C is heated to 150 ¬∞C. Its graph is', o:['one slope only','slope up, flat at 43 ¬∞C, slope up to 150 ¬∞C','slope, flat at 43 ¬∞C, slope, flat at 299 ¬∞C','flat at 43 ¬∞C, then flat at 150 ¬∞C'], a:1, ex:'It melts at 43 ¬∞C but never reaches 299 ¬∞C, so only one plateau.'},
+  {t:'heat', q:'How much energy raises 10.0 g of liquid water by 5.0 ¬∞C?', o:['20.9 J','209 J','50 J','2090 J'], a:1, ex:'Q = mcŒîT = 10.0 √ó 4.18 √ó 5.0 = 209 J.'},
+  {t:'phase', q:'How much energy melts 20.0 g of ice at 0 ¬∞C?', o:['42 J','6680 J','45,200 J','83.6 J'], a:1, ex:'Q = mH_f = 20.0 √ó 334 = 6680 J.'},
+  {t:'multi', q:'Ice at ‚àí5 ¬∞C is turned into liquid water at 20 ¬∞C. How many steps (Q\'s) must you add?', o:['1','2','3','4'], a:2, ex:'Warm the ice (mcŒîT), melt it (mH_f), warm the water (mcŒîT).'},
+  {t:'lab', q:'At the start of the Icy-Hot lab the temperature stayed near 0 ¬∞C for several minutes even though the burner was on, because', o:['the burner wasn\'t hot yet','the ice was melting, so the energy went into Eph','the thermometer was broken','energy was leaving the beaker'], a:1, ex:'During melting, energy pulls particles apart instead of speeding them up.'}
+];
+const POST = [
+  {t:'energy', q:'Chemical energy (Ech) comes from', o:['the motion of particles','attractions between atoms within molecules (bonds)','particles in a gas','the temperature of a sample'], a:1, ex:'Ech = bonds within molecules. It only changes when new substances form.'},
+  {t:'energy', q:'The three ways energy is transferred are', o:['heating, working, radiating','melting, freezing, boiling','Eth, Eph, Ech','solid, liquid, gas'], a:0, ex:'Heating (Q), working (W), radiating (R). This course focuses on Q.'},
+  {t:'kmt', q:'Compared with a colder sample, the particles in a hotter sample', o:['are bigger','move faster on average','attract each other more','stop moving'], a:1, ex:'KMT point 3: hotter = faster on average.'},
+  {t:'bars', q:'Ice at ‚àí8 ¬∞C becomes liquid water at room temperature. Its Eph bars go from', o:['2 to 1','1 to 2','1 to 4','2 to 4'], a:1, ex:'Solid = 1 bar, liquid = 2 bars.'},
+  {t:'bars', q:'A system starts with 6 bars of energy and ends with 4. Which is true?', o:['2 bars flowed in','2 bars flowed out (Q = ‚àí2)','4 bars flowed out','No energy flowed'], a:1, ex:'Final ‚àí initial = 4 ‚àí 6 = ‚àí2, so 2 bars left the system.'},
+  {t:'curves', q:'On a cooling curve, the first flat section (gas turning to liquid) is', o:['melting, Eph ‚Üë','boiling, Eth ‚Üë','condensing, Eph ‚Üì','freezing, Eth ‚Üì'], a:2, ex:'Gas ‚Üí liquid is condensing. Particles come together, so Eph decreases.'},
+  {t:'kmt', q:'When energy is added to a sample, the particles', o:['speed up and pull apart at the same time','either speed up or get pulled apart, but not both at once','always get pulled apart','never change'], a:1, ex:'That\'s why heating curves alternate between slopes and flat sections.'},
+  {t:'draw', q:'Hexane (mp ‚àí95 ¬∞C, bp 69 ¬∞C) starts as a gas at 69 ¬∞C and cools to 0 ¬∞C. Its graph is', o:['flat at 69 ¬∞C (condensing), then slope down to 0 ¬∞C','slope down, then flat at ‚àí95 ¬∞C','flat at 0 ¬∞C only','slope down to 0 ¬∞C only'], a:0, ex:'It condenses at 69 ¬∞C, then the liquid cools. It never reaches ‚àí95 ¬∞C.'},
+  {t:'heat', q:'500. J is added to 25.0 g of liquid water. By how much does its temperature rise?', o:['0.21 ¬∞C','4.8 ¬∞C','20 ¬∞C','52 ¬∞C'], a:1, ex:'ŒîT = Q/(mc) = 500 / (25.0 √ó 4.18) = 4.8 ¬∞C.'},
+  {t:'phase', q:'How much energy boils away 5.00 g of water at 100 ¬∞C?', o:['1670 J','11,300 J','20.9 J','452 J'], a:1, ex:'Q = mH_v = 5.00 √ó 2260 = 11,300 J.'},
+  {t:'heat', q:'The same energy goes into 100 g of iron (c = 0.447 J/g¬∑¬∞C) and 100 g of water. Which gets hotter?', o:['Water, because it has the bigger c','Iron, because its smaller c means each joule raises its temperature more','They warm equally','Neither changes'], a:1, ex:'ŒîT = Q/(mc). A smaller c gives a bigger ŒîT, about 9√ó bigger for iron.'},
+  {t:'lab', q:'In the Icy-Hot lab, the temperature stopped rising near 100 ¬∞C because', o:['the burner turned off','the water was boiling, so energy went into Eph','water can\'t hold more energy','the thermometer maxed out'], a:1, ex:'At the boiling point, energy pulls particles apart into gas instead of raising temperature.'}
+];
+
+const PICK = (pts, ticks, labs=[]) => tt({pts, ticks, labs, w:220, h:150});
+const EXAM = [
+  {part:'I', title:'Multiple choice', blurb:'One best answer each.', items:[
+    {type:'mc', t:'energy', q:'Thermal energy (Eth) depends on the particles\'', o:['mass and speed','color and shape','arrangement only','number of bonds'], a:0, ex:'The energy reading: Eth is related to both mass and velocity (baseballs vs. ping-pong balls).'},
+    {type:'mc', t:'energy', q:'Why must energy be added to melt ice?', o:['Attractions raise the energy, so adding energy pushes particles together','Attractions lower the energy, so energy is needed to pull particles apart','Ice has no energy','Melting releases energy'], a:1, ex:'Attractions lower the energy state, so separating particles requires adding energy.'},
+    {type:'mc', t:'energy', q:'Which change RELEASES energy to the surroundings?', o:['Melting','Boiling','Freezing','Evaporating'], a:2, ex:'Freezing and condensing bring particles together, lowering Eph, so energy flows out.'},
+    {type:'mc', t:'kmt', q:'Particles that are touching but free to move past one another describe a', o:['solid','liquid','gas','plasma'], a:1, ex:'Liquid.'},
+    {type:'mc', t:'bars', q:'Steam at 100 ¬∞C condenses to liquid water at 100 ¬∞C. In the bar graph,', o:['Eth decreases, Eph stays the same','Eth stays the same, Eph goes from 4 to 2, Q flows out','Eth increases, Eph increases','Eph goes from 2 to 1'], a:1, ex:'Same temperature means same Eth. Gas (4) ‚Üí liquid (2), so 2 bars leave.'},
+    {type:'mc', t:'curves', q:'On a heating curve, which section has both solid and liquid present?', o:['The first slope','The flat section at the melting point','The flat section at the boiling point','The last slope'], a:1, ex:'Melting happens on the plateau at the melting point.'},
+    {type:'mc', t:'curves', q:'Which equation goes with a sloped section of a heating curve?', o:['Q = mH_f','Q = mH_v','Q = mcŒîT','Q = H_v / m'], a:2, ex:'Temperature is changing, so use Q = mcŒîT.'},
+    {type:'mc', t:'draw', pics:true, q:'Which graph shows 150 g of ice at ‚àí10 ¬∞C warming until it is all liquid water at 0 ¬∞C?', o:[
+      PICK([[0,-10],[1.5,0],[4,0]], [-10,0]),
+      PICK([[0,-10],[2,-10],[4,0]], [-10,0]),
+      PICK([[0,-10],[4,0]], [-10,0]),
+      PICK([[0,-10],[1.5,0],[3,0],[4,10]], [-10,0,10])], a:0, ex:'The ice warms to 0 ¬∞C (slope), then melts at 0 ¬∞C (flat). It ends as liquid at 0 ¬∞C, so no second slope.'},
+    {type:'mc', t:'draw', pics:true, q:'Which graph shows liquid water at 100 ¬∞C being heated to steam at 200 ¬∞C?', o:[
+      PICK([[0,100],[4,200]], [100,200]),
+      PICK([[0,100],[2,100],[4,200]], [100,200]),
+      PICK([[0,100],[2,200],[4,200]], [100,200]),
+      PICK([[0,200],[2,100],[4,100]], [100,200])], a:1, ex:'It must boil first at 100 ¬∞C (flat), then the steam warms (slope).'},
+    {type:'mc', t:'heat', q:'Specific heat capacity (c) is the energy needed to', o:['melt 1 g of a substance','raise the temperature of 1 g by 1 ¬∞C','boil 1 g of a substance','raise 1 kg by 100 ¬∞C'], a:1, ex:'c is joules per gram per degree.'},
+    {type:'mc', t:'heat', q:'Beaker 1 holds 50 g of water heated by 10 ¬∞C and takes Q joules. How much does 100 g heated by 30 ¬∞C take?', o:['2Q','3Q','5Q','6Q'], a:3, ex:'Double the mass (√ó2) and triple ŒîT (√ó3): 6Q. Straight from the specific heat notes.'},
+    {type:'mc', t:'phase', q:'Why is there no ŒîT in Q = mH_f?', o:['Because H_f is in ¬∞C','Because temperature stays constant during a phase change','Because the mass doesn\'t matter','It is a typo'], a:1, ex:'During melting or freezing the temperature doesn\'t change.'},
+    {type:'mc', t:'multi', q:'250 g of water at 30 ¬∞C is turned completely into steam at 100 ¬∞C. Which steps are needed?', o:['mcŒîT only','mH_v only','mcŒîT (liquid warms) + mH_v (boils)','mH_f + mH_v'], a:2, ex:'Warm the liquid to 100 ¬∞C, then boil it.'},
+    {type:'mc', t:'phase', q:'Per gram, which takes the most energy?', o:['Warming ice by 1 ¬∞C','Warming water by 1 ¬∞C','Melting ice','Boiling water'], a:3, ex:'H_v = 2260 J/g is far bigger than H_f (334), c_water (4.18), or c_ice (2.1).'},
+    {type:'mc', t:'energy', q:'In this unit, why can we ignore Ech?', o:['It is always zero','The substance stays the same, so no new substances form','It cancels out with Eth','It only exists in gases'], a:1, ex:'Same substance before and after (e.g., coffee stays coffee), so particles aren\'t rearranged.'}
+  ]},
+  {part:'II', title:'Worksheet-style problems', blurb:'Like Worksheets 3 and 4. Sketch the curve first, show your work on paper, then type the number. Answers within rounding are accepted.', items:[
+    {type:'num', t:'heat', q:'How much energy (kJ) is needed to heat 250 g of water from 15 ¬∞C to 85 ¬∞C?', ans:73.2, tol:0.6, unit:'kJ', ex:'Q = 250 √ó 4.18 √ó 70 = 73,150 J = 73.2 kJ.'},
+    {type:'num', t:'phase', q:'How much energy (kJ) is released when 80.0 g of water freezes at 0 ¬∞C?', ans:26.7, tol:0.3, unit:'kJ', ex:'Q = 80.0 √ó 334 = 26,720 J = 26.7 kJ released.'},
+    {type:'num', t:'phase', q:'How much energy (kJ) is released when 25.0 g of steam condenses at 100 ¬∞C?', ans:56.5, tol:0.3, unit:'kJ', ex:'Q = 25.0 √ó 2260 = 56,500 J = 56.5 kJ.'},
+    {type:'num', t:'heat', q:'35.0 kJ is added to 500. g of water at 18 ¬∞C. What is the final temperature?', ans:34.7, tol:0.3, unit:'¬∞C', ex:'ŒîT = 35,000 / (500 √ó 4.18) = 16.7 ¬∞C ‚Üí 18 + 16.7 = 34.7 ¬∞C.'},
+    {type:'num', t:'heat', q:'Aluminum has c = 0.897 J/g¬∑¬∞C. 10.0 kJ is added to a 200. g block at 25 ¬∞C. Final temperature?', ans:80.7, tol:0.5, unit:'¬∞C', ex:'ŒîT = 10,000 / (200 √ó 0.897) = 55.7 ¬∞C ‚Üí 25 + 55.7 = 80.7 ¬∞C.'},
+    {type:'num', t:'heat', q:'A snack releases 150 kcal (1 kcal = 4.18 kJ). If that energy went into 3.0 kg of water at 20 ¬∞C, what would the final temperature be?', ans:70.0, tol:0.5, unit:'¬∞C', ex:'Q = 150 √ó 4.18 = 627 kJ = 627,000 J. ŒîT = 627,000 / (3000 √ó 4.18) = 50.0 ¬∞C ‚Üí 70.0 ¬∞C.'},
+    {type:'num', t:'multi', q:'How much energy (kJ) takes 75.0 g of ice at ‚àí15 ¬∞C to liquid water at 0 ¬∞C?', ans:27.4, tol:0.3, unit:'kJ', ex:'Warm ice: 75.0 √ó 2.1 √ó 15 = 2,363 J. Melt: 75.0 √ó 334 = 25,050 J. Total 27,413 J = 27.4 kJ.'},
+    {type:'num', t:'multi', q:'How much energy (kJ) turns 50.0 g of water at 30 ¬∞C completely into steam at 100 ¬∞C?', ans:128, tol:1, unit:'kJ', ex:'Warm: 50.0 √ó 4.18 √ó 70 = 14,630 J. Boil: 50.0 √ó 2260 = 113,000 J. Total 127,630 J ‚âà 128 kJ.'},
+    {type:'num', t:'multi', q:'40.0 kJ is added to 100. g of ice at 0 ¬∞C. What is the final temperature of the water?', ans:15.8, tol:0.3, unit:'¬∞C', ex:'Melt: 100 √ó 334 = 33.4 kJ. Left: 40.0 ‚àí 33.4 = 6.6 kJ. ŒîT = 6600 / (100 √ó 4.18) = 15.8 ¬∞C.'},
+    {type:'num', t:'multi', q:'200. kJ is added to 300. g of water at 25 ¬∞C. What mass of water boils away?', ans:46.9, tol:0.6, unit:'g', ex:'Warm to 100 ¬∞C: 300 √ó 4.18 √ó 75 = 94,050 J. Left: 200,000 ‚àí 94,050 = 105,950 J. m = 105,950 / 2260 = 46.9 g.'},
+    {type:'num', t:'multi', q:'How much energy (kJ) must be removed to turn 120 g of water at 40 ¬∞C into ice at ‚àí10 ¬∞C?', ans:62.7, tol:0.6, unit:'kJ', ex:'Cool liquid: 120 √ó 4.18 √ó 40 = 20,064 J. Freeze: 120 √ó 334 = 40,080 J. Cool ice: 120 √ó 2.1 √ó 10 = 2,520 J. Total 62,664 J ‚âà 62.7 kJ.'},
+    {type:'bars', t:'bars', q:'Build the energy bar graph: a glass of room-temperature water is put in the freezer and becomes ice at ‚àí10 ¬∞C.', ans:{iph:2, fph:1, dir:'down'}, ex:'Initial: Eth 2 (room temp), Eph 2 (liquid) = 4. Final: Eth about ¬Ω (below freezing), Eph 1 (solid) = 1.5. Q = ‚àí2.5, flowing out.'},
+    {type:'bars', t:'bars', q:'Build the energy bar graph: room-temperature liquid water is heated until it has all become steam at 100 ¬∞C.', ans:{iph:2, fph:4, dir:'up'}, ex:'Initial: Eth 2, Eph 2 = 4. Final: Eth 4 (hot), Eph 4 (gas) = 8. Q = +4, flowing in.'},
+    {type:'bars', t:'bars', q:'Build the energy bar graph: ice at 0 ¬∞C melts into liquid water at 0 ¬∞C.', ans:{iph:1, fph:2, dir:'same'}, ex:'The temperature doesn\'t change, so Eth stays the same. Eph goes from 1 to 2, so Q = +1, flowing in.'}
+  ]},
+  {part:'III', title:'Lab questions', blurb:'First the class Icy-Hot sample data, then a new data set (Substance X) to test whether you can read any heating curve.', lab:true, items:[
+    {type:'mc', t:'lab', q:'Which phases are present from 0 to 6 minutes?', o:['Solid only','Solid and liquid','Liquid only','Liquid and gas'], a:1, ex:'It\'s ice water: ice melting in liquid water at 0 ¬∞C.'},
+    {type:'mc', t:'lab', q:'From 0 to 6 minutes, the burner\'s energy mainly goes into', o:['Eth','Eph','Ech','the thermometer'], a:1, ex:'The ice is melting, so energy pulls particles apart (Eph). The temperature stays flat.'},
+    {type:'mc', t:'lab', q:'From 8 to 15 minutes, the burner\'s energy mainly goes into', o:['Eth, because the liquid\'s temperature rises steadily','Eph, because the water is boiling','Ech','Nowhere'], a:0, ex:'A straight rise means particles are speeding up: Eth.'},
+    {type:'num', t:'lab', q:'Use the graph points (10 min, 39 ¬∞C) and (12 min, 66 ¬∞C). How fast is the temperature rising?', ans:13.5, tol:1.5, unit:'¬∞C/min', ex:'(66 ‚àí 39) / (12 ‚àí 10) = 27 / 2 = 13.5 ¬∞C per minute.'},
+    {type:'num', t:'lab', q:'If the beaker held 450 g of water and it warmed from 20 ¬∞C to 80 ¬∞C, how much energy (kJ) did it absorb?', ans:113, tol:1, unit:'kJ', ex:'Q = 450 √ó 4.18 √ó 60 = 112,860 J ‚âà 113 kJ.'},
+    {type:'mc', t:'lab', q:'If the same burner heated twice as much water, the straight rising section would be', o:['steeper','less steep (it would take about twice as long per degree)','exactly the same','flat'], a:1, ex:'Q ‚àù m, so twice the mass needs twice the energy per degree.'},
+    {type:'sa', t:'lab', q:'Explain why the temperature leveled off near 100 ¬∞C even though the burner was still heating the water.', model:'The water was boiling. The energy from the burner went into Eph, pulling the liquid particles apart into gas, instead of into Eth. Particles either speed up or get pulled apart, not both at once, so the temperature stayed constant.', points:['The water is boiling (phase change, liquid + gas)','Energy goes into Eph (pulling particles apart), not Eth','So the particles don\'t speed up and the temperature stays constant']},
+    {type:'sa', t:'lab', q:'The water boiled at about 99 ¬∞C instead of 100 ¬∞C. Give a reason.', model:'Water boils at 100 ¬∞C only at standard pressure (760 mmHg). If the air pressure in the room was a little lower (elevation or weather), the boiling point is lower. The temperature probe might also be slightly off.', points:['Air pressure was below standard (elevation or weather) OR the probe was slightly off','Connects lower pressure to a lower boiling point']},
+    {type:'num', t:'lab', pre:'XDATA', q:'New data: what is the melting point of Substance X?', ans:62, tol:1, unit:'¬∞C', ex:'The first flat section is at 62 ¬∞C (minutes 3‚Äì6), so that\'s where it melts.'},
+    {type:'num', t:'lab', q:'What is the boiling point of Substance X?', ans:118, tol:1, unit:'¬∞C', ex:'The second flat section is at 118 ¬∞C (from minute 10 on).'},
+    {type:'mc', t:'lab', q:'What state is Substance X in at minute 8?', o:['Solid','Solid and liquid','Liquid','Liquid and gas'], a:2, ex:'Minute 8 is on the slope between melting (62 ¬∞C) and boiling (118 ¬∞C), so it\'s all liquid.'},
+    {type:'mc', t:'lab', q:'From minute 3 to minute 6, which energy account is changing?', o:['Eth, because the burner is on','Eph, because it is melting and the temperature is constant','Ech, because it is a new substance','None'], a:1, ex:'Flat section = phase change = Eph.'},
+    {type:'num', t:'lab', q:'How many minutes did the melting take?', ans:3, tol:0.5, unit:'min', ex:'The 62 ¬∞C plateau runs from minute 3 to minute 6: 3 minutes.'},
+    {type:'num', t:'lab', q:'How fast did the liquid warm between minutes 6 and 10?', ans:14, tol:1, unit:'¬∞C/min', ex:'(118 ‚àí 62) / (10 ‚àí 6) = 56 / 4 = 14 ¬∞C per minute.'},
+    {type:'sa', t:'lab', q:'Substance X boiled for 6+ minutes but melted in only 3. Explain why, using phase energy.', model:'Going from liquid to gas raises Eph much more than going from solid to liquid, because gas particles must break completely free of each other (bars: 2 ‚Üí 4 vs. 1 ‚Üí 2; for water, H_v is about 7√ó H_f). With the same steady heating, the bigger Eph change takes longer, so the boiling plateau is longer.', points:['Boiling (liquid ‚Üí gas) needs a bigger increase in Eph than melting','Gas particles must break completely free from each other','Same heating rate, so the bigger energy change takes more time']}
+  ]},
+  {part:'IV', title:'Explain it (like the review sheet and notes)', blurb:'Write full answers, then check them against the key points and tick what you included honestly.', items:[
+    {type:'sa', t:'energy', q:'Describe the three energy accounts (Eth, Eph, Ech) and what each one depends on.', model:'Eth is energy stored by moving particles. It depends on their mass and speed (temperature). Eph is energy stored by the arrangement of particles that attract one another. It is lowest for solids and highest for gases, and changes during phase changes. Ech is energy from attractions of atoms within molecules (chemical bonds). It only changes when new substances form.', points:['Eth = motion of particles (mass and speed / temperature)','Eph = arrangement of attracting particles; changes with phase (solid < liquid < gas)','Ech = bonds within molecules; changes only when new substances form']},
+    {type:'sa', t:'kmt', q:'Using kinetic molecular theory, explain why the temperature stays constant while ice is melting even though energy is being added.', model:'When energy is added, particles either speed up or get pulled apart, not both. During melting the energy pulls the particles out of their orderly array (Eph increases), so they don\'t speed up. Since temperature measures particle speed (Eth), it stays the same.', points:['Energy is going into pulling particles apart (Eph increases)','Particles are not speeding up, so Eth stays the same','Either speed up or pull apart, not both at the same time']},
+    {type:'sa', t:'curves', q:'On a heating curve from solid to gas, list each section in order with the phase(s) present and whether Eth or Eph is changing (Review Q2‚Äì3).', model:'1st slope: solid, Eth increases. 1st plateau (melting point): solid + liquid, Eph increases. 2nd slope: liquid, Eth increases. 2nd plateau (boiling point): liquid + gas, Eph increases. Last slope: gas, Eth increases.', points:['Slopes = one phase, Eth changing','Melting plateau = solid + liquid, Eph changing','Boiling plateau = liquid + gas, Eph changing','Correct order: solid, melt, liquid, boil, gas']},
+    {type:'sa', t:'bars', q:'Make up a situation and describe its energy bar graph: initial bars, final bars, and Q (Review Q1).', model:'Example: hot coffee (Eth 4, Eph 2 = 6 bars) cools to room temperature (Eth 2, Eph 2 = 4 bars). 2 bars leave the system as Q (heating), so Q = ‚àí2 with the arrow pointing out of the circle.', points:['Correct Eph bars for the phases (solid 1, liquid 2, gas 4)','Eth bars change in the right direction for the temperature change','Q equals final total minus initial total, with the arrow in or out to match']},
+    {type:'sa', t:'heat', q:'The same amount of energy is added to 450 g of water and 450 g of iron. Explain why the iron gets much hotter.', model:'Iron\'s specific heat (0.447 J/g¬∑¬∞C) is much smaller than water\'s (4.18 J/g¬∑¬∞C). It takes fewer joules to raise each gram of iron by 1 ¬∞C, so the same Q gives a much larger ŒîT (ŒîT = Q/mc). In Worksheet 3, 65 kJ raised water by 35 ¬∞C but iron by about 323 ¬∞C.', points:['Iron has a much smaller specific heat than water','Smaller c means a larger ŒîT for the same Q (ŒîT = Q/mc)']},
+    {type:'sa', t:'energy', q:'Name the three ways energy can be transferred into or out of a system. Which one does this course focus on?', model:'Heating (Q), working (W), and radiating (R). This course focuses on heating, Q.', points:['Heating (Q)','Working (W)','Radiating (R)','Says the course focuses on Q']}
+  ]}
+];
+
+/* ---------- rendering ---------- */
+const STEPS = [0,0.5,1,1.5,2,2.5,3,3.5,4,4.5,5];
+function head(n, t){ return `<div class="qh"><span class="qn">${n}</span><span class="tag">${TOPICS[t].name}</span></div>`; }
+function renderMC(item, n, name){
+  return `<div class="q" data-type="mc">${head(n,item.t)}<p class="stem">${item.q}</p>
+    <div class="opts${item.pics?' pics':''}">${item.o.map((o,i)=>`<label class="opt"><input type="radio" name="${name}" id="${name}-${i}" value="${i}"><span>${item.pics?`<b>${'ABCD'[i]}</b><br>`:''}${o}</span></label>`).join('')}</div><div class="fbx"></div></div>`;
+}
+function renderNum(item, n, name){
+  return `<div class="q" data-type="num">${head(n,item.t)}<p class="stem">${item.q}</p><div class="numin"><input type="text" inputmode="decimal" id="${name}" aria-label="answer"><span class="mono muted">${item.unit}</span></div><div class="fbx"></div></div>`;
+}
+function renderSA(item, n, name){
+  return `<div class="q" data-type="sa">${head(n,item.t)}<p class="stem">${item.q}</p><textarea id="${name}" aria-label="your answer"></textarea><div class="fbx"></div></div>`;
+}
+function renderBars(item, n, name){
+  const sel = (k, lab, def) => `<label>${lab}<select id="${name}-${k}" data-bar="${name}">${STEPS.map(v=>`<option value="${v}" ${v===def?'selected':''}>${v}</option>`).join('')}</select></label>`;
+  return `<div class="q" data-type="bars">${head(n,item.t)}<p class="stem">${item.q}</p>
+    <p class="muted" style="font-size:14px">Use class conventions: E<sub>ph</sub> solid 1, liquid 2, gas 4. E<sub>th</sub> hot 4, room 2, cold liquid 1, below 0 ¬∞C ¬Ω. Then enter Q (+ in, ‚àí out).</p>
+    <div class="builder">${sel('ith','Initial Eth',0)}${sel('iph','Initial Eph',0)}${sel('fth','Final Eth',0)}${sel('fph','Final Eph',0)}
+    <label>Q (bars)<input type="text" inputmode="decimal" id="${name}-q" data-bar="${name}" placeholder="e.g. -2"></label></div>
+    <div class="bprev" id="${name}-prev"></div><div class="fbx"></div></div>`;
+}
+function readBars(name){
+  const v = k => parseFloat(document.getElementById(name+'-'+k).value);
+  return {ith:v('ith'), iph:v('iph'), fth:v('fth'), fph:v('fph'), q:parseNum(document.getElementById(name+'-q').value)};
+}
+function drawBarPreview(name){
+  const b = readBars(name);
+  document.getElementById(name+'-prev').innerHTML = bargraph({ith:b.ith, iph:b.iph, fth:b.fth, fph:b.fph});
+}
+function parseNum(s){ const v = parseFloat(String(s).replace(/,/g,'').replace(/\s/g,'').replace(/[‚àí‚Äì]/g,'-')); return isNaN(v)?null:v; }
+
+/* pre/post */
+function setupTest(key, bank, qEl, subBtn, resetBtn, resEl){
+  qEl.innerHTML = bank.map((it,i)=>renderMC(it, String(i+1).padStart(2,'0'), key+'q'+i)).join('');
+  const saved = store.get(key+'-answers', null);
+  if(saved){ saved.forEach((v,i)=>{ if(v!==null){ const r = document.getElementById(key+'q'+i+'-'+v); if(r) r.checked = true; } }); }
+  qEl.addEventListener('change', ()=> store.set(key+'-answers', bank.map((_,i)=>{ const c = qEl.querySelector(`input[name="${key}q${i}"]:checked`); return c ? +c.value : null; })));
+  function grade(){
+    const cards = [...qEl.querySelectorAll('.q')]; let right = 0; const byT = {};
+    bank.forEach((it,i)=>{
+      const c = qEl.querySelector(`input[name="${key}q${i}"]:checked`); const pick = c ? +c.value : null; const ok = pick === it.a; if(ok) right++;
+      byT[it.t] = byT[it.t] || [0,0]; byT[it.t][1]++; if(ok) byT[it.t][0]++;
+      cards[i].querySelectorAll('.opt').forEach((o,j)=>{ o.classList.toggle('right', j===it.a); o.classList.toggle('wrong', j===pick && !ok); });
+      cards[i].querySelector('.fbx').innerHTML = `<div class="fb ${ok?'ok':'no'}"><b>${ok?'Correct':(pick===null?'Not answered':'Not quite')}</b>${it.ex}</div>`;
+    });
+    const res = {right, total:bank.length, byT}; store.set(key+'-result', res); showResult(key, res, resEl);
+  }
+  subBtn.addEventListener('click', ()=>{ grade(); resEl.scrollIntoView({behavior:'smooth'}); });
+  resetBtn.addEventListener('click', ()=>{
+    store.set(key+'-answers', null); store.set(key+'-result', null);
+    qEl.querySelectorAll('input').forEach(i=>i.checked=false);
+    qEl.querySelectorAll('.opt').forEach(o=>o.classList.remove('right','wrong'));
+    qEl.querySelectorAll('.fbx').forEach(f=>f.innerHTML=''); resEl.innerHTML=''; window.scrollTo(0,0);
+  });
+  if(store.get(key+'-result', null) && saved) grade();
+}
+function pctColor(p){ return p>=.8 ? 'var(--good)' : p>=.5 ? 'var(--warn)' : 'var(--bad)'; }
+function topicBars(byT, asPct){
+  return `<div class="card stack" style="gap:12px"><h3>By topic</h3><div class="bars">${Object.entries(byT).map(([t,v])=>{ const p=v[1]?v[0]/v[1]:0; return `<div class="brow"><span>${TOPICS[t].name}</span><div class="track"><div class="fill" style="width:${Math.max(p*100,3)}%;background:${pctColor(p)}"></div></div><span class="pct">${asPct?Math.round(p*100)+'%':v[0]+'/'+v[1]}</span></div>`; }).join('')}</div></div>`;
+}
+function showResult(key, res, el){
+  const pct = res.right/res.total;
+  const other = key==='post' ? store.get('pre-result', null) : null;
+  const weak = Object.entries(res.byT).filter(([,v])=>v[0]<v[1]).map(([t])=>t);
+  el.innerHTML = `<h2>${key==='pre'?'Pre-test':'Post-test'} results</h2>
+    <div class="score"><div class="s"><div class="v" style="color:${pctColor(pct)}">${res.right}/${res.total}</div><div class="l">${Math.round(pct*100)} % correct</div></div>
+    ${other ? `<div class="s"><div class="v">${other.right}/${other.total}</div><div class="l">Pre-test score</div></div><div class="s"><div class="v" style="color:${res.right>=other.right?'var(--good)':'var(--bad)'}">${res.right-other.right>=0?'+':''}${res.right-other.right}</div><div class="l">Change since the pre-test</div></div>` : ''}</div>
+    ${topicBars(res.byT, false)}
+    ${weak.length ? `<div class="fb info"><b>Study these first</b>${weak.map(t=>`<a href="#${TOPICS[t].sec}" data-jump="${TOPICS[t].sec}">${TOPICS[t].name}</a>`).join(' ¬∑ ')}</div>` : `<div class="fb ok"><b>Perfect score</b>${key==='pre'?'Still read the guide. The real test has multi-step calculations and written answers too.':'Go take the mock exam.'}</div>`}
+    <div class="row"><button class="btn" data-go="${key==='pre'?'guide':'exam'}">${key==='pre'?'Go to the study guide':'Go to the mock exam'}</button></div>`;
+  bindJumps(el);
+  el.querySelector('[data-go]').addEventListener('click', e=>{ show(e.target.dataset.go); window.scrollTo(0,0); });
+}
+setupTest('pre', PRE, $('#preQ'), $('#preSubmit'), $('#preReset'), $('#preResult'));
+setupTest('post', POST, $('#postQ'), $('#postSubmit'), $('#postReset'), $('#postResult'));
+
+/* exam */
+(function(){
+  const el = $('#examQ'); let n = 0, html = ''; const flat = [];
+  EXAM.forEach(part=>{
+    html += `<div class="part-h"><span class="eyebrow">Part ${part.part}</span><h2>${part.title}</h2><p class="muted">${part.blurb}</p></div>`;
+    if(part.lab) html += `<div class="fig" style="justify-content:center">${fig(labGraph(), 'Icy-Hot sample data')}</div>`;
+    part.items.forEach(it=>{
+      if(it.pre==='XDATA') html += xBlock();
+      n++; const name='ex'+n, num=String(n).padStart(2,'0'); flat.push({...it, name, part:part.part});
+      html += it.type==='mc' ? renderMC(it,num,name) : it.type==='num' ? renderNum(it,num,name) : it.type==='bars' ? renderBars(it,num,name) : renderSA(it,num,name);
+    });
+  });
+  el.innerHTML = html;
+  const cards = [...el.querySelectorAll('.q')];
+
+  const saved = store.get('exam2-answers', {});
+  flat.forEach(it=>{
+    const v = saved[it.name]; if(v===undefined || v===null) return;
+    if(it.type==='mc'){ const r=document.getElementById(it.name+'-'+v); if(r) r.checked=true; }
+    else if(it.type==='bars'){ ['ith','iph','fth','fph','q'].forEach(k=>{ const e=document.getElementById(it.name+'-'+k); if(e && v[k]!==undefined) e.value=v[k]; }); }
+    else { const i=document.getElementById(it.name); if(i) i.value=v; }
+  });
+  flat.filter(it=>it.type==='bars').forEach(it=>drawBarPreview(it.name));
+  function save(){
+    const a = {};
+    flat.forEach(it=>{
+      if(it.type==='mc'){ const c=el.querySelector(`input[name="${it.name}"]:checked`); a[it.name]=c?+c.value:null; }
+      else if(it.type==='bars'){ const o={}; ['ith','iph','fth','fph','q'].forEach(k=>o[k]=document.getElementById(it.name+'-'+k).value); a[it.name]=o; }
+      else a[it.name]=document.getElementById(it.name).value;
+    });
+    store.set('exam2-answers', a);
+  }
+  el.addEventListener('input', e=>{ if(e.target.dataset.bar) drawBarPreview(e.target.dataset.bar); save(); });
+  el.addEventListener('change', e=>{ if(e.target.dataset.bar) drawBarPreview(e.target.dataset.bar); if(!e.target.closest('.points')) save(); });
+
+  const saTicks = store.get('exam2-sa', {});
+  function gradeBars(it){
+    const b = readBars(it.name), a = it.ans, msgs = [];
+    const dTh = b.fth - b.ith, dir = dTh>0?'up':dTh<0?'down':'same';
+    const total = (b.fth+b.fph)-(b.ith+b.iph);
+    if(b.iph!==a.iph) msgs.push(`Initial E<sub>ph</sub> should be ${a.iph}.`);
+    if(b.fph!==a.fph) msgs.push(`Final E<sub>ph</sub> should be ${a.fph}.`);
+    if(dir!==a.dir) msgs.push(`E<sub>th</sub> should ${a.dir==='same'?'stay the same':a.dir==='up'?'increase':'decrease'}.`);
+    if(b.q===null || Math.abs(b.q-total)>0.01) msgs.push(`Q must equal final total ‚àí initial total of your bars (${total>0?'+':''}${+total.toFixed(1)}).`);
+    return msgs;
+  }
+  function grade(){
+    flat.forEach((it,i)=>{
+      const card = cards[i], fb = card.querySelector('.fbx');
+      if(it.type==='mc'){
+        const c=el.querySelector(`input[name="${it.name}"]:checked`); const pick=c?+c.value:null; const ok = pick===it.a; it.got=ok?1:0; it.max=1;
+        card.querySelectorAll('.opt').forEach((o,j)=>{ o.classList.toggle('right', j===it.a); o.classList.toggle('wrong', j===pick && !ok); });
+        fb.innerHTML = `<div class="fb ${ok?'ok':'no'}"><b>${ok?'Correct':(pick===null?'Not answered':'Not quite')}</b>${it.ex}</div>`;
+      } else if(it.type==='num'){
+        const v = parseNum(document.getElementById(it.name).value); const ok = v!==null && Math.abs(v-it.ans)<=it.tol; it.got=ok?1:0; it.max=1;
+        fb.innerHTML = `<div class="fb ${ok?'ok':'no'}"><b>${ok?'Correct':(v===null?'Not answered':'Not quite')}</b>${it.ex}</div>`;
+      } else if(it.type==='bars'){
+        const msgs = gradeBars(it); const ok = !msgs.length; it.max=2; it.got = ok?2:(msgs.length===1?1:0);
+        fb.innerHTML = `<div class="fb ${ok?'ok':'no'}"><b>${ok?'Correct (2/2)':`${it.got}/2`}</b>${msgs.length?msgs.join(' ')+'<br>':''}${it.ex}</div>`;
+      } else {
+        it.max = it.points.length; const t = saTicks[it.name] || [];
+        fb.innerHTML = `<div class="fb info"><b>Model answer</b>${it.model}<div class="points"><span class="eyebrow" style="margin-top:6px">Tick each key point your answer included</span>${it.points.map((p,j)=>`<label><input type="checkbox" id="${it.name}-pt${j}" data-q="${it.name}" data-j="${j}" ${t[j]?'checked':''}><span>${p}</span></label>`).join('')}</div></div>`;
+        it.got = it.points.filter((_,j)=>t[j]).length;
+      }
+    });
+    summary();
+  }
+  el.addEventListener('change', e=>{
+    const cb = e.target; if(!cb.dataset.q) return;
+    const arr = saTicks[cb.dataset.q] = saTicks[cb.dataset.q] || [];
+    arr[+cb.dataset.j] = cb.checked; store.set('exam2-sa', saTicks);
+    const it = flat.find(f=>f.name===cb.dataset.q); it.got = it.points.filter((_,j)=>arr[j]).length; summary();
+  });
+  function summary(){
+    const parts = {}; let got=0, max=0; const byT = {};
+    flat.forEach(it=>{ parts[it.part]=parts[it.part]||[0,0]; parts[it.part][0]+=it.got; parts[it.part][1]+=it.max; got+=it.got; max+=it.max;
+      byT[it.t]=byT[it.t]||[0,0]; byT[it.t][0]+=it.got; byT[it.t][1]+=it.max; });
+    const pct = got/max, letter = pct>=.9?'A':pct>=.8?'B':pct>=.7?'C':pct>=.6?'D':'F';
+    const weak = Object.entries(byT).filter(([,v])=>v[0]/v[1]<.8).sort((a,b)=>a[1][0]/a[1][1]-b[1][0]/b[1][1]).map(([t])=>t);
+    $('#examResult').innerHTML = `<h2>Exam results</h2>
+      <div class="score"><div class="s"><div class="v" style="color:${pctColor(pct)}">${Math.round(pct*100)} %</div><div class="l">${got} of ${max} points ¬∑ about a ${letter}</div></div>
+      ${Object.entries(parts).map(([p,v])=>`<div class="s"><div class="v" style="font-size:26px">${v[0]}/${v[1]}</div><div class="l">Part ${p}</div></div>`).join('')}</div>
+      <p class="muted">Written answers count only after you tick their key points above.</p>
+      ${topicBars(byT, true)}
+      ${weak.length?`<div class="fb info"><b>Reread before bed</b>${weak.map(t=>`<a href="#${TOPICS[t].sec}" data-jump="${TOPICS[t].sec}">${TOPICS[t].name}</a>`).join(' ¬∑ ')}</div>`:`<div class="fb ok"><b>You're ready</b>Read the cram card tomorrow morning and get some sleep.</div>`}`;
+    bindJumps($('#examResult'));
+    store.set('exam2-graded', true);
+  }
+  $('#examSubmit').addEventListener('click', ()=>{ grade(); stopTimer(); $('#examResult').scrollIntoView({behavior:'smooth'}); });
+  $('#examReset').addEventListener('click', ()=>{
+    store.set('exam2-answers', {}); store.set('exam2-sa', {}); store.set('exam2-graded', false);
+    Object.keys(saTicks).forEach(k=>delete saTicks[k]);
+    el.querySelectorAll('input[type=radio]').forEach(i=>i.checked=false);
+    el.querySelectorAll('input[type=text], textarea').forEach(i=>i.value='');
+    el.querySelectorAll('select').forEach(s=>s.value='0');
+    flat.filter(it=>it.type==='bars').forEach(it=>drawBarPreview(it.name));
+    el.querySelectorAll('.opt').forEach(o=>o.classList.remove('right','wrong'));
+    el.querySelectorAll('.fbx').forEach(f=>f.innerHTML=''); $('#examResult').innerHTML=''; window.scrollTo(0,0);
+  });
+  if(store.get('exam2-graded', false)) grade();
+
+  let t0=null, iv=null;
+  function stopTimer(){ if(iv){ clearInterval(iv); iv=null; $('#timerBtn').textContent='Start timer'; } }
+  $('#timerBtn').addEventListener('click', ()=>{
+    if(iv){ stopTimer(); return; }
+    t0 = Date.now(); $('#timerBtn').textContent='Stop timer';
+    iv = setInterval(()=>{ const s=Math.floor((Date.now()-t0)/1000); $('#timerOut').textContent = `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')} elapsed ¬∑ aim for under 60:00`; }, 1000);
+  });
+})();
+
+/* ---------- flashcards ---------- */
+const CARDS = [
+  ['energy','E<sub>th</sub> (thermal energy)','Energy stored by moving particles. Depends on mass and speed. Changes when temperature changes.'],
+  ['energy','E<sub>ph</sub> (phase energy)','Energy stored by the arrangement of attracting particles. Solid &lt; liquid &lt; gas. Changes during phase changes.'],
+  ['energy','E<sub>ch</sub> (chemical energy)','Energy from bonds between atoms within molecules. Only changes when new substances form.'],
+  ['energy','Do attractions raise or lower energy?','Lower it. So energy must be added to pull particles apart.'],
+  ['energy','Three ways energy is transferred','Heating (Q), working (W), radiating (R). This course focuses on Q.'],
+  ['energy','Which phase changes release energy?','Freezing and condensing (particles come together).'],
+  ['kmt','KMT\'s three key points','1) Particles in constant random motion. 2) Long-range attractions, short-range repulsions. 3) Hotter = faster on average.'],
+  ['kmt','Energy goes into a sample. What can happen?','Particles either speed up (temperature ‚Üë) or get pulled apart (phase change), but not both at once.'],
+  ['bars','E<sub>ph</sub> bars for solid, liquid, gas','1, 2, 4'],
+  ['bars','E<sub>th</sub> bars (class choices)','Hot 4 ¬∑ room temp 2 ¬∑ cold liquid 1 ¬∑ below freezing &lt;1. Arbitrary but consistent.'],
+  ['bars','How do you find Q on a bar graph?','Final total ‚àí initial total. Positive = in (arrow into the circle). Negative = out.'],
+  ['curves','Sloped section of a heating curve','One phase, temperature changing, E<sub>th</sub> changing. Use Q = mcŒîT.'],
+  ['curves','Flat section of a heating curve','Two phases, phase change, E<sub>ph</sub> changing. Use Q = mH<sub>f</sub> or mH<sub>v</sub>.'],
+  ['draw','First step before any energy calculation','Sketch the temperature-time curve.'],
+  ['heat','Q = mcŒîT: what is c?','Specific heat: joules to raise 1 g by 1 ¬∞C.'],
+  ['heat','c of liquid water','4.18 J/g¬∑¬∞C'],
+  ['heat','c of ice','2.1 J/g¬∑¬∞C'],
+  ['phase','H<sub>f</sub> of water (melt/freeze)','334 J/g'],
+  ['phase','H<sub>v</sub> of water (boil/condense)','2260 J/g'],
+  ['heat','Q ‚àù ? (from the beaker notes)','Q ‚àù m and Q ‚àù ŒîT, so Q ‚àù m¬∑ŒîT. Double the mass and triple ŒîT gives 6Q.'],
+  ['heat','Unit conversions to know','1 kJ = 1000 J ¬∑ 1 kg = 1000 g ¬∑ 1 kcal = 4.18 kJ ¬∑ 2.2 lbs = 1.0 kg'],
+  ['multi','Multi-step problem method','One Q per curve section, then add. Given the total? Subtract the known steps to find what\'s left.'],
+  ['multi','Finding a final temperature after melting','Q<sub>left</sub> = Q<sub>total</sub> ‚àí mH<sub>f</sub>, then ŒîT = Q<sub>left</sub> / (m¬∑4.18).'],
+  ['lab','Icy-Hot: flat at 0 ¬∞C','Ice melting. Energy into E<sub>ph</sub>. Solid + liquid present.'],
+  ['lab','Icy-Hot: straight rise','Liquid warming. Energy into E<sub>th</sub>.'],
+  ['lab','Icy-Hot: flat near 100 ¬∞C','Boiling. Energy into E<sub>ph</sub>. Liquid + gas present.'],
+  ['energy','System vs. surroundings','System = what you\'re studying (the circle). Surroundings = everything else.'],
+  ['energy','Which way does energy flow by heating?','From hotter to colder. "Cold" never flows.'],
+  ['energy','Cup vs. bathtub of water, both 40 ¬∞C. Which has more E<sub>th</sub>?','The bathtub. Same particle speed, but far more mass.'],
+  ['curves','Why is the boiling plateau longer than melting?','H<sub>v</sub> (2260 J/g) is about 7√ó H<sub>f</sub> (334 J/g). Gas particles must break completely free, so boiling takes much more energy.'],
+  ['kmt','Particle diagrams: solid, liquid, gas','Solid: packed, fixed pattern, vibrating. Liquid: touching but jumbled. Gas: far apart, fast, random.'],
+  ['curves','Freezing point vs. melting point','Same temperature (water: 0 ¬∞C). Condensing and boiling share a temperature too (water: 100 ¬∞C).']
+];
+(function(){
+  let deck = [...CARDS.keys()], i = 0, done = 0; const fc = $('#fc');
+  function shuffle(){ deck = [...CARDS.keys()]; for(let k=deck.length-1;k>0;k--){ const j=Math.floor(Math.random()*(k+1)); [deck[k],deck[j]]=[deck[j],deck[k]]; } i=0; done=0; draw(); }
+  function draw(){
+    fc.classList.remove('flip');
+    if(i>=deck.length){ $('#fcTag').textContent='Round complete'; $('#fcFront').textContent='You got every card. Shuffle to go again.'; $('#fcBack').textContent=''; $('#fcCount').textContent=`${done} / ${CARDS.length} learned`; return; }
+    const c = CARDS[deck[i]];
+    $('#fcTag').textContent = TOPICS[c[0]].name; $('#fcFront').innerHTML = c[1]; $('#fcBack').innerHTML = c[2];
+    $('#fcCount').textContent = `${done} / ${CARDS.length} learned ¬∑ ${deck.length - i} left`;
+  }
+  fc.addEventListener('click', ()=> fc.classList.toggle('flip'));
+  $('#fcGot').addEventListener('click', ()=>{ if(i<deck.length){ done++; i++; draw(); } });
+  $('#fcAgain').addEventListener('click', ()=>{ if(i<deck.length){ deck.push(deck[i]); i++; draw(); } });
+  $('#fcShuffle').addEventListener('click', shuffle);
+  draw();
+})();
+})();
+</script>
+
+</html>
