@@ -528,10 +528,10 @@ function show(name){
   document.querySelectorAll('[data-panel]').forEach(p => p.hidden = p.dataset.panel !== name);
   store.set('tab', name);
 }
-function bindJumps(root){
+function jumpTo(el){ if(!el) return; requestAnimationFrame(() => window.scrollTo(0, Math.max(0, el.getBoundingClientRect().top + window.pageYOffset - 70))); } function bindJumps(root){
   root.querySelectorAll('[data-jump]').forEach(a => a.addEventListener('click', e => {
     e.preventDefault(); show('guide');
-    const el = document.getElementById(a.dataset.jump); if(el) el.scrollIntoView({behavior:'smooth'});
+    const el = document.getElementById(a.dataset.jump); jumpTo(el);
   }));
 }
 tabs.forEach(t => t.addEventListener('click', () => { show(t.dataset.tab); window.scrollTo(0,0); }));
@@ -846,7 +846,7 @@ function setupTest(key, bank, qEl, subBtn, resetBtn, resEl){
     });
     const res = {right, total:bank.length, byT}; store.set(key+'-result', res); showResult(key, res, resEl);
   }
-  subBtn.addEventListener('click', ()=>{ grade(); resEl.scrollIntoView({behavior:'smooth'}); });
+  subBtn.addEventListener('click', ()=>{ grade(); jumpTo(resEl); });
   resetBtn.addEventListener('click', ()=>{
     store.set(key+'-answers', null); store.set(key+'-result', null);
     qEl.querySelectorAll('input').forEach(i=>i.checked=false);
@@ -963,7 +963,7 @@ setupTest('post', POST, $('#postQ'), $('#postSubmit'), $('#postReset'), $('#post
     bindJumps($('#examResult'));
     store.set('exam2-graded', true);
   }
-  $('#examSubmit').addEventListener('click', ()=>{ grade(); stopTimer(); $('#examResult').scrollIntoView({behavior:'smooth'}); });
+  $('#examSubmit').addEventListener('click', ()=>{ grade(); stopTimer(); jumpTo($('#examResult')); });
   $('#examReset').addEventListener('click', ()=>{
     store.set('exam2-answers', {}); store.set('exam2-sa', {}); store.set('exam2-graded', false);
     Object.keys(saTicks).forEach(k=>delete saTicks[k]);
